@@ -1,0 +1,37 @@
+You are inside the CEGIS-Dispatch synthesis loop for `model_type={model_type}`.
+Propose an initial `NamedGatedMoE` policy (on step 0) or a targeted patch to the incumbent
+policy that passes all Z3 claims and improves held-out validation makespan gap.
+
+## Training Dataset Summary (Initialization Context)
+{train_summary}
+
+## Model Specification & Budget
+- Architecture: {model_type} ({in_features} base features: {feature_names})
+- Schema / Budget:
+{parameter_specs}
+
+## Current Incumbent Policy
+{current_policy}
+
+## Current Incumbent Performance (Minimal Global Signals)
+{minimal_feedback}
+
+## Search Status & Plateau Guidance
+{search_status}
+
+## Hypothesis Evolution History
+{hypothesis_history}
+
+## Policy Evaluation History (Last Accepted Incumbents + Recent Rejected Attempts)
+{policy_history}
+
+## Verification Feedback (RC1 Schema / RC2 Claim Violations)
+{verification_feedback}
+
+## Soft Sanity Warnings (Non-Blocking Cleanup Hints)
+{verification_warnings}
+
+## Counterexample Hints / Feedback
+{counterexamples}
+
+Produce the next candidate policy JSON object now. Make one clean, generalizable, focused edit to the Current Incumbent Policy grounded in the signals above (avoid rewriting unrelated parts or overfitting individual instances, and keep internal reasoning brief so valid JSON is returned promptly). Set `"target"` to any explicit cluster IDs if a raw 3-layer report is provided, or `[]` when using minimal feedback / summarized hints / initialization. If you are updating your scheduling hypothesis, state the new hypothesis in the `"hypothesis"` field; otherwise set `"hypothesis": null`.
