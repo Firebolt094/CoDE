@@ -1,0 +1,263 @@
+{
+  "type": "named_gated_moe",
+  "version": 1,
+  "strategy": "Context-gated mixture where MWKR is the sole active expert (SPT_bottleneck and late_finish are structurally retained but strictly dominated). MWKR accounts for remaining work, downstream congestion (next_load), anti-starvation (wait), a strengthened anti-idle penalty, and a stronger SPT-like tie-breaker on current operation processing time to keep the bottleneck machine busy.",
+  "routing": "hard",
+  "temperature": 1.0,
+  "units": [
+    {
+      "name": "u_work",
+      "kind": "linear",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "Remaining work of the job."
+    },
+    {
+      "name": "u_ops",
+      "kind": "linear",
+      "w": {
+        "ops_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "ops_left": 1
+      },
+      "why": "Remaining operations of the job."
+    },
+    {
+      "name": "u_p",
+      "kind": "linear",
+      "w": {
+        "p": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "p": 1
+      },
+      "why": "Processing time of the next operation."
+    },
+    {
+      "name": "u_wait",
+      "kind": "linear",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "Time the job has waited for the bottleneck machine."
+    },
+    {
+      "name": "u_idle",
+      "kind": "linear",
+      "w": {
+        "idle": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "idle": 1
+      },
+      "why": "Idle time the machine would incur waiting for this job."
+    },
+    {
+      "name": "u_next_pt",
+      "kind": "linear",
+      "w": {
+        "next_pt": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_pt": 1
+      },
+      "why": "Processing time of the following operation."
+    },
+    {
+      "name": "u_progress",
+      "kind": "linear",
+      "w": {
+        "job_progress": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "job_progress": 1
+      },
+      "why": "Fraction of the job already completed."
+    },
+    {
+      "name": "u_next_load",
+      "kind": "linear",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "Remaining work on the job's next machine (downstream congestion)."
+    }
+  ],
+  "experts": [
+    {
+      "name": "MWKR",
+      "a": {
+        "u_work": 1.0,
+        "u_ops": 0.5,
+        "u_p": -0.5,
+        "u_wait": 0.2,
+        "u_idle": -0.8,
+        "u_next_load": 0.5
+      },
+      "signs": {
+        "u_work": 1,
+        "u_ops": 1,
+        "u_p": -1,
+        "u_wait": 1,
+        "u_idle": -1,
+        "u_next_load": 1
+      },
+      "why": "Most-work-remaining rule: prioritize jobs with large remaining work, slightly penalize long next ops, reward waiting jobs, strongly penalize candidates that would force the bottleneck machine to idle, prefer jobs whose next machine is congested (critical-path / downstream-congestion awareness), and use a stronger SPT-like tie-breaker on current operation processing time."
+    },
+    {
+      "name": "SPT_bottleneck",
+      "a": {
+        "u_p": -1.0,
+        "u_idle": -0.5,
+        "u_wait": 0.6,
+        "u_next_pt": -0.2,
+        "u_work": 0.6
+      },
+      "signs": {
+        "u_p": -1,
+        "u_idle": -1,
+        "u_wait": 1,
+        "u_next_pt": -1,
+        "u_work": 1
+      },
+      "why": "Work-aware shortest-processing-time rule for bottleneck machines; structurally retained but strictly dominated by its gate."
+    },
+    {
+      "name": "late_finish",
+      "a": {
+        "u_ops": -1.0,
+        "u_p": -0.5,
+        "u_work": 0.3,
+        "u_progress": 0.2
+      },
+      "signs": {
+        "u_ops": -1,
+        "u_p": -1,
+        "u_work": 1,
+        "u_progress": 1
+      },
+      "why": "Late-stage rule retained structurally but strictly dominated by its gate."
+    }
+  ],
+  "gate": {
+    "MWKR": {
+      "w": {
+        "progress": -3.0,
+        "load_ratio": -0.5
+      },
+      "b": 1.5,
+      "signs": {
+        "progress": -1,
+        "load_ratio": -1
+      },
+      "why": "Default expert: fires when 3*progress + 0.5*load_ratio < 1.5; strictly dominates the other gates over the valid context domain."
+    },
+    "SPT_bottleneck": {
+      "w": {
+        "load_ratio": 4.0,
+        "conflict_frac": 1.0
+      },
+      "b": -10.0,
+      "signs": {
+        "load_ratio": 1,
+        "conflict_frac": 1
+      },
+      "why": "Strictly disabled: 4*load_ratio + conflict_frac - 10.0 <= -5.0 for all valid contexts, strictly below MWKR's minimum gate score of -2.0, so this expert never wins routing."
+    },
+    "late_finish": {
+      "w": {
+        "progress": 4.0
+      },
+      "b": -10.0,
+      "signs": {
+        "progress": 1
+      },
+      "why": "Strictly disabled: 4*progress - 10.0 <= -6.0 for all progress <= 1, so this expert's gate score is strictly dominated by MWKR and it never wins routing."
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "MWKR",
+      "why": "MWKR weights work_left positively (a=1.0), so higher remaining work yields higher score."
+    },
+    {
+      "id": "C2",
+      "type": "monotone",
+      "feature": "p",
+      "direction": "decreasing",
+      "scope": "SPT_bottleneck",
+      "why": "SPT_bottleneck weights p negatively (a=-1.0), so shorter processing time yields higher score."
+    },
+    {
+      "id": "C3",
+      "type": "monotone",
+      "feature": "next_load",
+      "direction": "increasing",
+      "scope": "MWKR",
+      "why": "MWKR weights next_load positively (a=0.5), so among comparable-work candidates a more congested next machine yields higher score."
+    },
+    {
+      "id": "C4",
+      "type": "monotone",
+      "feature": "p",
+      "direction": "decreasing",
+      "scope": "late_finish",
+      "why": "late_finish weights p negatively (a=-0.5), so shorter next op yields higher score."
+    },
+    {
+      "id": "C5",
+      "type": "monotone",
+      "feature": "idle",
+      "direction": "decreasing",
+      "scope": "SPT_bottleneck",
+      "why": "SPT_bottleneck weights idle negatively (a=-0.5), so less idle time yields higher score."
+    },
+    {
+      "id": "C6",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "SPT_bottleneck",
+      "why": "SPT_bottleneck weights work_left positively (a=0.6), so among short-op candidates higher remaining work yields higher score."
+    },
+    {
+      "id": "C7",
+      "type": "monotone",
+      "feature": "wait",
+      "direction": "increasing",
+      "scope": "SPT_bottleneck",
+      "why": "SPT_bottleneck weights wait positively (a=0.6), so jobs that have waited longer for the bottleneck machine yield higher score, reducing starvation."
+    },
+    {
+      "id": "C8",
+      "type": "monotone",
+      "feature": "idle",
+      "direction": "decreasing",
+      "scope": "MWKR",
+      "why": "MWKR weights idle negatively (a=-0.8), so among comparable-work candidates less machine idle time yields higher score, avoiding needless bottleneck idle."
+    }
+  ]
+}
