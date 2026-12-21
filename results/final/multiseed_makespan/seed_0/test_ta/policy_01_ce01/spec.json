@@ -1,0 +1,202 @@
+{
+  "type": "named_gated_moe",
+  "version": 1,
+  "strategy": "MWKR primary, SPT for high conflict, wait for bottleneck",
+  "routing": "hard",
+  "temperature": 1.0,
+  "units": [
+    {
+      "name": "u_work",
+      "kind": "relu",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "MWKR signal"
+    },
+    {
+      "name": "u_ops",
+      "kind": "relu",
+      "w": {
+        "ops_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "ops_left": 1
+      },
+      "why": "MOPNR signal"
+    },
+    {
+      "name": "u_short",
+      "kind": "linear",
+      "w": {
+        "p": -1.0
+      },
+      "b": 1.0,
+      "signs": {
+        "p": -1
+      },
+      "why": "SPT signal"
+    },
+    {
+      "name": "u_wait",
+      "kind": "relu",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "waited jobs"
+    },
+    {
+      "name": "u_idle",
+      "kind": "linear",
+      "w": {
+        "idle": -1.0
+      },
+      "b": 1.0,
+      "signs": {
+        "idle": -1
+      },
+      "why": "avoid idle"
+    },
+    {
+      "name": "u_nextload",
+      "kind": "relu",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "next machine load"
+    }
+  ],
+  "experts": [
+    {
+      "name": "E_work",
+      "a": {
+        "u_work": 1.0,
+        "u_ops": 0.5,
+        "u_nextload": 0.3
+      },
+      "signs": {
+        "u_work": 1,
+        "u_ops": 1,
+        "u_nextload": 1
+      },
+      "why": "MWKR-dominant"
+    },
+    {
+      "name": "E_short",
+      "a": {
+        "u_short": 1.0,
+        "u_idle": 0.5
+      },
+      "signs": {
+        "u_short": 1,
+        "u_idle": 1
+      },
+      "why": "SPT-based"
+    },
+    {
+      "name": "E_wait",
+      "a": {
+        "u_wait": 1.0,
+        "u_work": 0.5
+      },
+      "signs": {
+        "u_wait": 1,
+        "u_work": 1
+      },
+      "why": "wait-based"
+    }
+  ],
+  "gate": {
+    "E_work": {
+      "w": {
+        "progress": -1.0
+      },
+      "b": 0.8,
+      "signs": {
+        "progress": -1
+      },
+      "why": "active early/mid"
+    },
+    "E_short": {
+      "w": {
+        "conflict_frac": 2.0
+      },
+      "b": -0.6,
+      "signs": {
+        "conflict_frac": 1
+      },
+      "why": "active high conflict"
+    },
+    "E_wait": {
+      "w": {
+        "load_ratio": 1.0
+      },
+      "b": -0.6,
+      "signs": {
+        "load_ratio": 1
+      },
+      "why": "active bottleneck"
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "E_work",
+      "why": "MWKR: more work left -> higher score"
+    },
+    {
+      "id": "C2",
+      "type": "monotone",
+      "feature": "wait",
+      "direction": "increasing",
+      "scope": "E_wait",
+      "why": "waited jobs prioritized"
+    },
+    {
+      "id": "C3",
+      "type": "gate_region",
+      "expert": "E_short",
+      "when": "conflict_frac > 0.8",
+      "mode": "if",
+      "why": "high conflict routes to SPT"
+    },
+    {
+      "id": "C4",
+      "type": "gate_region",
+      "expert": "E_work",
+      "when": "progress < 0.2 and conflict_frac < 0.3",
+      "mode": "if",
+      "why": "early low-conflict routes to MWKR"
+    },
+    {
+      "id": "C5",
+      "type": "prefers",
+      "if": "a.p < b.p and a.idle < b.idle and c.conflict_frac > 0.8",
+      "then": "a",
+      "why": "in SPT region, shorter p and less idle preferred"
+    },
+    {
+      "id": "C6",
+      "type": "gate_region",
+      "expert": "E_wait",
+      "when": "load_ratio > 0.9 and conflict_frac < 0.3 and progress > 0.6",
+      "mode": "if",
+      "why": "late bottleneck routes to wait"
+    }
+  ]
+}

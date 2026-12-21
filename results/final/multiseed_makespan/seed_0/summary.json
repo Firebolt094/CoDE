@@ -1,0 +1,4676 @@
+{
+  "model_type": "moe",
+  "verifier_type": "z3",
+  "num_parameters": 26,
+  "train_path": "./data/mixed_train_0",
+  "val_path": "./data/mixed_val_0",
+  "use_due_dates": false,
+  "objective": "makespan",
+  "max_experts": 4,
+  "cpsat_workers": 4,
+  "feedback_mode": "stall_gated",
+  "hint_stall": 3,
+  "hint_refresh_every": 2,
+  "max_stall": 15,
+  "summary_max_words": 400,
+  "summarizer_model": "deepseek/deepseek-v4.1-flash",
+  "cpsat_runs": 2,
+  "summarizer_calls": 11,
+  "ce_iterations": 48,
+  "ver_failures_total": 2,
+  "target_gap": 0.01,
+  "converged": false,
+  "stopped_due_to_stall": true,
+  "stall_counter": 15,
+  "best_train_gap": 0.09946458692531823,
+  "best_val_gap": 0.08663313966766673,
+  "val_opt_makespan": 730.5333333333333,
+  "val_mean_makespan": 795.7,
+  "val_mean_makespan_diff": 65.16666666666674,
+  "val_mean_gap": 0.08663313966766673,
+  "checkpoint": "results/final/multiseed_makespan/seed_0/best_moe_scorer.pt",
+  "spec_json": "results/final/multiseed_makespan/seed_0/best_moe_spec.json",
+  "log_file": "results/final/multiseed_makespan/seed_0/moe_openrouter_z3_20261209_153249.log",
+  "policy_evolution_log": "results/final/multiseed_makespan/seed_0/policy_evolution.log",
+  "llm_inputs_log": "results/final/multiseed_makespan/seed_0/llm_inputs.log",
+  "plots": [
+    "results/final/multiseed_makespan/seed_0/plots/makespan_convergence.pdf",
+    "results/final/multiseed_makespan/seed_0/plots/makespan_convergence.png",
+    "results/final/multiseed_makespan/seed_0/plots/gap_convergence.pdf",
+    "results/final/multiseed_makespan/seed_0/plots/gap_convergence.png",
+    "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+    "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+    "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+    "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png"
+  ],
+  "baseline_makespans": {
+    "MWKR": 887.3833333333333,
+    "MOPNR": 888.6333333333333,
+    "FIFO": 942.45,
+    "SPT": 1147.05
+  },
+  "baseline_gaps": {
+    "MWKR": 0.20818705787923503,
+    "MOPNR": 0.20987619931690601,
+    "FIFO": 0.29211002847283607,
+    "SPT": 0.5614324377984979
+  },
+  "baseline_makespan_diffs": {
+    "MWKR": 156.85000000000002,
+    "MOPNR": 158.10000000000002,
+    "FIFO": 211.91666666666674,
+    "SPT": 416.51666666666665
+  },
+  "test_benchmark": "ta",
+  "test_benchmark_history": [
+    {
+      "policy_idx": 1,
+      "ce_iter": 1,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2879.2,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 512.725,
+      "std_makespan_diff": 129.55452278866994,
+      "median_makespan_diff": 510.0,
+      "max_makespan_diff": 809.0,
+      "mean_gap_ub": 0.24664156808066284,
+      "std_gap_ub": 0.06862894034664892,
+      "median_gap_ub": 0.2568391818169832,
+      "max_gap_ub": 0.3571072319201995,
+      "mean_gap_lb": 0.2503135349911999,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.226648732181669,
+      "val_gap": 0.2124049565139013,
+      "expert_usage": {
+        "E_work": 0.7311514019966125,
+        "E_short": 2.2634163542534225e-05,
+        "E_wait": 0.2688259780406952
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1558.3,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 329.4,
+          "mean_gap_ub": 0.26831112153734643,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1744.5,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 379.7,
+          "mean_gap_ub": 0.27834781984163665,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 2054.1,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 436.8,
+          "mean_gap_ub": 0.2703246978160734,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2314.4,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 524.4,
+          "mean_gap_ub": 0.29411283918062325,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2570.2,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 622.8,
+          "mean_gap_ub": 0.3197258766816417,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3324.8,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 551.0,
+          "mean_gap_ub": 0.19928754444905375,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3499.0,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 655.1,
+          "mean_gap_ub": 0.23075940632586622,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5968.3,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 602.6,
+          "mean_gap_ub": 0.1122632388130611,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 616.8195814350038,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_01_ce01",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_01_ce01/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_01_ce01/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_01_ce01/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 2,
+      "ce_iter": 4,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2854.575,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 488.1,
+      "std_makespan_diff": 134.10290824586917,
+      "median_makespan_diff": 468.5,
+      "max_makespan_diff": 896.0,
+      "mean_gap_ub": 0.2384231824534977,
+      "std_gap_ub": 0.07797185821140279,
+      "median_gap_ub": 0.2528896064506434,
+      "max_gap_ub": 0.3755610972568579,
+      "mean_gap_lb": 0.24207620941330749,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.20107247128486563,
+      "val_gap": 0.18316154222683467,
+      "expert_usage": {
+        "E_work": 0.5826728940010071,
+        "E_wait": 0.22281599044799805,
+        "E_nextload": 0.19451111555099487
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1542.0,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 313.1,
+          "mean_gap_ub": 0.2550649298045914,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1767.3,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 402.5,
+          "mean_gap_ub": 0.29509066053695,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 2072.9,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 455.6,
+          "mean_gap_ub": 0.28170382098212354,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2262.9,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 472.9,
+          "mean_gap_ub": 0.26586810474563466,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2563.7,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 616.3,
+          "mean_gap_ub": 0.3164107924448788,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3282.5,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 508.7,
+          "mean_gap_ub": 0.1841225359002247,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3429.3,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 585.4,
+          "mean_gap_ub": 0.2066107490256673,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5916.0,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 550.3,
+          "mean_gap_ub": 0.10251386618791125,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 339.6204352279892,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_02_ce04",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_02_ce04/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_02_ce04/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_02_ce04/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 3,
+      "ce_iter": 5,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2871.5875,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 505.1125,
+      "std_makespan_diff": 143.635736652652,
+      "median_makespan_diff": 494.5,
+      "max_makespan_diff": 912.0,
+      "mean_gap_ub": 0.24113208378867573,
+      "std_gap_ub": 0.07151712923279903,
+      "median_gap_ub": 0.2506256353618896,
+      "max_gap_ub": 0.4159600997506234,
+      "mean_gap_lb": 0.2448120806544564,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.18674301032614726,
+      "val_gap": 0.17966851454302982,
+      "expert_usage": {
+        "E_work": 0.4015170633792877,
+        "E_wait": 0.4513600766658783,
+        "E_nextload": 0.14712285995483398
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1523.1,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 294.2,
+          "mean_gap_ub": 0.23964380570846638,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1753.0,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 388.2,
+          "mean_gap_ub": 0.2845001534582851,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 2061.6,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 444.3,
+          "mean_gap_ub": 0.2748088408380528,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2308.2,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 518.2,
+          "mean_gap_ub": 0.28997418059245883,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2557.1,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 609.7,
+          "mean_gap_ub": 0.3129775420361295,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3305.5,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 531.7,
+          "mean_gap_ub": 0.19231209262126908,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3449.4,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 605.5,
+          "mean_gap_ub": 0.21398239269336855,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 6014.8,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 649.1,
+          "mean_gap_ub": 0.12085766236137571,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 340.5963555269991,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_03_ce05",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_03_ce05/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_03_ce05/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_03_ce05/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 4,
+      "ce_iter": 8,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2899.725,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 533.25,
+      "std_makespan_diff": 154.74951534657546,
+      "median_makespan_diff": 524.0,
+      "max_makespan_diff": 950.0,
+      "mean_gap_ub": 0.25556178378600586,
+      "std_gap_ub": 0.08064089479848058,
+      "median_gap_ub": 0.25960072892508534,
+      "max_gap_ub": 0.46334164588528676,
+      "mean_gap_lb": 0.25933895313875754,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.19122036400245324,
+      "val_gap": 0.17688607707564116,
+      "expert_usage": {
+        "E_work": 0.40227559208869934,
+        "E_wait": 0.44698309898376465,
+        "E_nextload": 0.15074129402637482
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1531.6,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 302.7,
+          "mean_gap_ub": 0.24658175809455796,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1799.8,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 435.0,
+          "mean_gap_ub": 0.31869023511594985,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 2057.4,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 440.1,
+          "mean_gap_ub": 0.2727181741484536,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2331.2,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 541.2,
+          "mean_gap_ub": 0.3033056075825432,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2620.7,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 673.3,
+          "mean_gap_ub": 0.345678379270468,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3354.4,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 580.6,
+          "mean_gap_ub": 0.2099058744579748,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3484.3,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 640.4,
+          "mean_gap_ub": 0.2261584779053954,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 6018.4,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 652.7,
+          "mean_gap_ub": 0.12145576371270392,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 346.3978513680049,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_04_ce08",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_04_ce08/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_04_ce08/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_04_ce08/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 5,
+      "ce_iter": 10,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2898.525,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 532.05,
+      "std_makespan_diff": 155.33970033446053,
+      "median_makespan_diff": 502.5,
+      "max_makespan_diff": 950.0,
+      "mean_gap_ub": 0.25428595850431046,
+      "std_gap_ub": 0.07657386379377244,
+      "median_gap_ub": 0.26645991822888315,
+      "max_gap_ub": 0.45486284289276807,
+      "mean_gap_lb": 0.2580414927399282,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.19269816282066243,
+      "val_gap": 0.1762916147357755,
+      "expert_usage": {
+        "E_work": 0.4029613733291626,
+        "E_wait": 0.4475659728050232,
+        "E_nextload": 0.1494726687669754
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1542.7,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 313.8,
+          "mean_gap_ub": 0.2557118096587202,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1760.6,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 395.8,
+          "mean_gap_ub": 0.2900672583531149,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 2082.5,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 465.2,
+          "mean_gap_ub": 0.28784315073942013,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2336.1,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 546.1,
+          "mean_gap_ub": 0.30560836197857627,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2600.7,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 653.3,
+          "mean_gap_ub": 0.3353755188739951,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3351.2,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 577.4,
+          "mean_gap_ub": 0.20896634214620682,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3490.9,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 647.0,
+          "mean_gap_ub": 0.22834869060803928,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 6023.5,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 657.8,
+          "mean_gap_ub": 0.12236653567641094,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 339.06198099598987,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_05_ce10",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_05_ce10/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_05_ce10/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_05_ce10/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 6,
+      "ce_iter": 11,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2846.85,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 480.375,
+      "std_makespan_diff": 138.25857794364876,
+      "median_makespan_diff": 485.5,
+      "max_makespan_diff": 857.0,
+      "mean_gap_ub": 0.22978548032943805,
+      "std_gap_ub": 0.07013662758488363,
+      "median_gap_ub": 0.2314661172161172,
+      "max_gap_ub": 0.39586823003908433,
+      "mean_gap_lb": 0.2333977672366787,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.18298726423570622,
+      "val_gap": 0.16608135905071958,
+      "expert_usage": {
+        "E_work": 0.40074422955513,
+        "E_wait": 0.4469456970691681,
+        "E_nextload": 0.1523100733757019
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1506.5,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 277.6,
+          "mean_gap_ub": 0.22651514797003253,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1749.0,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 384.2,
+          "mean_gap_ub": 0.281463945954026,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 2000.8,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 383.5,
+          "mean_gap_ub": 0.2374224242151594,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2302.6,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 512.6,
+          "mean_gap_ub": 0.2875071007428777,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2531.5,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 584.1,
+          "mean_gap_ub": 0.29969228747960436,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3303.3,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 529.5,
+          "mean_gap_ub": 0.19126669583204742,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3419.5,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 575.6,
+          "mean_gap_ub": 0.20327911683699446,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5961.6,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 595.9,
+          "mean_gap_ub": 0.11113712360476213,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 334.7174420829979,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_06_ce11",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_06_ce11/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_06_ce11/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_06_ce11/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 7,
+      "ce_iter": 12,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2797.3625,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 430.8875,
+      "std_makespan_diff": 127.1045823082315,
+      "median_makespan_diff": 426.0,
+      "max_makespan_diff": 728.0,
+      "mean_gap_ub": 0.2087546636722358,
+      "std_gap_ub": 0.06951017054874231,
+      "median_gap_ub": 0.20499039438461836,
+      "max_gap_ub": 0.37486457204767065,
+      "mean_gap_lb": 0.21232149330378197,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.17338648315854854,
+      "val_gap": 0.16221657392856725,
+      "expert_usage": {
+        "E_work": 0.6421595811843872,
+        "E_wait": 0.2466987669467926,
+        "E_nextload": 0.11114168167114258
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1493.3,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 264.4,
+          "mean_gap_ub": 0.21569332158951307,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1710.0,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 345.2,
+          "mean_gap_ub": 0.2524706578560346,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1987.5,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 370.2,
+          "mean_gap_ub": 0.2287824241756494,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2225.9,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 435.9,
+          "mean_gap_ub": 0.24412046132506998,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2489.2,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 541.8,
+          "mean_gap_ub": 0.2784813341275926,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3236.5,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 462.7,
+          "mean_gap_ub": 0.1672445625444318,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3395.9,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 552.0,
+          "mean_gap_ub": 0.19489451880131095,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5840.6,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 474.9,
+          "mean_gap_ub": 0.08835002895828417,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 343.8336153010023,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_07_ce12",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_07_ce12/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_07_ce12/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_07_ce12/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 8,
+      "ce_iter": 15,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2765.225,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 398.75,
+      "std_makespan_diff": 111.39271744598028,
+      "median_makespan_diff": 377.5,
+      "max_makespan_diff": 668.0,
+      "mean_gap_ub": 0.1949801469660034,
+      "std_gap_ub": 0.06600574164957715,
+      "median_gap_ub": 0.2037786954087346,
+      "max_gap_ub": 0.3232545354590434,
+      "mean_gap_lb": 0.19850739379674615,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.17820598467951118,
+      "val_gap": 0.15218871606162607,
+      "expert_usage": {
+        "E_work": 0.8415659070014954,
+        "E_wait": 0.09824417531490326,
+        "E_nextload": 0.060189928859472275
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1483.2,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 254.3,
+          "mean_gap_ub": 0.20694602222903097,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1691.4,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 326.6,
+          "mean_gap_ub": 0.2392051616410238,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1978.3,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 361.0,
+          "mean_gap_ub": 0.22329801967983892,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2193.9,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 403.9,
+          "mean_gap_ub": 0.22670781734528428,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2447.8,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 500.4,
+          "mean_gap_ub": 0.2570467394160412,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3198.5,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 424.7,
+          "mean_gap_ub": 0.15344881062225402,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3335.7,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 491.8,
+          "mean_gap_ub": 0.17365425941980797,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5793.0,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 427.3,
+          "mean_gap_ub": 0.07953434537474627,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 344.31802714199875,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_08_ce15",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_08_ce15/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_08_ce15/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_08_ce15/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 9,
+      "ce_iter": 16,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2760.7875,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 394.3125,
+      "std_makespan_diff": 118.50291069737486,
+      "median_makespan_diff": 370.5,
+      "max_makespan_diff": 686.0,
+      "mean_gap_ub": 0.19250683768239027,
+      "std_gap_ub": 0.06710320987830104,
+      "median_gap_ub": 0.20492412478825522,
+      "max_gap_ub": 0.32655305112699284,
+      "mean_gap_lb": 0.19603098067941946,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.17061490711853391,
+      "val_gap": 0.1474968394675282,
+      "expert_usage": {
+        "E_work": 0.9488494396209717,
+        "E_wait": 0.03013661317527294,
+        "E_nextload": 0.021013934165239334
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1475.3,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 246.4,
+          "mean_gap_ub": 0.20065483429625255,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1678.4,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 313.6,
+          "mean_gap_ub": 0.22960211907588146,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1979.5,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 362.2,
+          "mean_gap_ub": 0.2239713700602291,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2187.9,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 397.9,
+          "mean_gap_ub": 0.22377992279595124,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2454.4,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 507.0,
+          "mean_gap_ub": 0.26037384628881477,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3189.9,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 416.1,
+          "mean_gap_ub": 0.15037206371873046,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3333.6,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 489.7,
+          "mean_gap_ub": 0.17293442138847168,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5787.3,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 421.6,
+          "mean_gap_ub": 0.078366123834791,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 342.29182733999914,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_09_ce16",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_09_ce16/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_09_ce16/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_09_ce16/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 10,
+      "ce_iter": 17,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2742.7875,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 376.3125,
+      "std_makespan_diff": 116.97623623518582,
+      "median_makespan_diff": 338.5,
+      "max_makespan_diff": 670.0,
+      "mean_gap_ub": 0.18303968006633303,
+      "std_gap_ub": 0.06309709770400719,
+      "median_gap_ub": 0.1960312590873579,
+      "max_gap_ub": 0.32270478284771853,
+      "mean_gap_lb": 0.18650900135810247,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.16607952461617617,
+      "val_gap": 0.13918620532471274,
+      "expert_usage": {
+        "E_work": 0.9967127442359924,
+        "E_wait": 0.0,
+        "E_nextload": 0.003287236439064145
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1466.3,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 237.4,
+          "mean_gap_ub": 0.19334866943234824,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1667.8,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 303.0,
+          "mean_gap_ub": 0.22170124541263075,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1930.1,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 312.8,
+          "mean_gap_ub": 0.19337326433910287,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2176.0,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 386.0,
+          "mean_gap_ub": 0.21710739649123637,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2425.0,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 477.6,
+          "mean_gap_ub": 0.24537031909554824,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3186.1,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 412.3,
+          "mean_gap_ub": 0.14899942645575498,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3324.8,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 480.9,
+          "mean_gap_ub": 0.16995900801705555,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5766.2,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 400.5,
+          "mean_gap_ub": 0.07445811128698736,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 335.9224763499951,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_10_ce17",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_10_ce17/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_10_ce17/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_10_ce17/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 11,
+      "ce_iter": 18,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2676.7125,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 310.2375,
+      "std_makespan_diff": 108.98351294461929,
+      "median_makespan_diff": 301.0,
+      "max_makespan_diff": 637.0,
+      "mean_gap_ub": 0.1504112727760539,
+      "std_gap_ub": 0.05413286206247634,
+      "median_gap_ub": 0.15811750990107498,
+      "max_gap_ub": 0.27359017308766054,
+      "mean_gap_lb": 0.1537460264561628,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.11172668160758507,
+      "val_gap": 0.09512039723209863,
+      "expert_usage": {
+        "E_work": 0.9990727305412292,
+        "E_wait": 0.0,
+        "E_nextload": 0.0009272837196476758
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1418.9,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 190.0,
+          "mean_gap_ub": 0.15456583348008424,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1600.5,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 235.7,
+          "mean_gap_ub": 0.17285299693752015,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1876.9,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 259.6,
+          "mean_gap_ub": 0.1601863937557578,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2128.0,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 338.0,
+          "mean_gap_ub": 0.1901442250178975,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2327.9,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 380.5,
+          "mean_gap_ub": 0.19541758247502888,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3145.2,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 371.4,
+          "mean_gap_ub": 0.1346407050815122,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3231.2,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 387.3,
+          "mean_gap_ub": 0.13601946142400861,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5685.1,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 319.4,
+          "mean_gap_ub": 0.05946298403662172,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 332.373276910992,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_11_ce18",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_11_ce18/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_11_ce18/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_11_ce18/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 12,
+      "ce_iter": 31,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2670.275,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 303.8,
+      "std_makespan_diff": 109.65188096881877,
+      "median_makespan_diff": 309.5,
+      "max_makespan_diff": 649.0,
+      "mean_gap_ub": 0.14713661978925432,
+      "std_gap_ub": 0.055250782032608865,
+      "median_gap_ub": 0.15212389800871098,
+      "max_gap_ub": 0.24788029925187033,
+      "mean_gap_lb": 0.150520379033155,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.09993875651808555,
+      "val_gap": 0.09446380682141377,
+      "expert_usage": {
+        "E_work": 0.9991162419319153,
+        "E_wait": 0.0,
+        "E_nextload": 0.0008837730856612325
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1397.6,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 168.7,
+          "mean_gap_ub": 0.13745835420788355,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1594.6,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 229.8,
+          "mean_gap_ub": 0.16829080768941362,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1889.2,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 271.9,
+          "mean_gap_ub": 0.16837555876345858,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2105.1,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 315.1,
+          "mean_gap_ub": 0.177766661213815,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2342.4,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 395.0,
+          "mean_gap_ub": 0.20297246242434075,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3109.1,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 335.3,
+          "mean_gap_ub": 0.12139600423390866,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3253.5,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 409.6,
+          "mean_gap_ub": 0.14410404739508334,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5670.7,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 305.0,
+          "mean_gap_ub": 0.05672906238613116,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 332.60503451898694,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_12_ce31",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_12_ce31/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_12_ce31/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_12_ce31/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 13,
+      "ce_iter": 32,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2672.0,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 305.525,
+      "std_makespan_diff": 102.55400711332541,
+      "median_makespan_diff": 296.0,
+      "max_makespan_diff": 516.0,
+      "mean_gap_ub": 0.14781881807604658,
+      "std_gap_ub": 0.05276155401771001,
+      "median_gap_ub": 0.15484650259781807,
+      "max_gap_ub": 0.2605633802816901,
+      "mean_gap_lb": 0.15116985306696468,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.10058676977316335,
+      "val_gap": 0.09197633382074505,
+      "expert_usage": {
+        "E_work": 0.9992893934249878,
+        "E_wait": 0.0,
+        "E_nextload": 0.000710579042788595
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1398.3,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 169.4,
+          "mean_gap_ub": 0.13776826408523848,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1607.7,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 242.9,
+          "mean_gap_ub": 0.17809722837355899,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1894.8,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 277.5,
+          "mean_gap_ub": 0.17113931550645964,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2107.7,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 317.7,
+          "mean_gap_ub": 0.17870230636844217,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2331.0,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 383.6,
+          "mean_gap_ub": 0.19739978918169196,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3103.0,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 329.2,
+          "mean_gap_ub": 0.11913412721108599,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3240.2,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 396.3,
+          "mean_gap_ub": 0.13935659574552245,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5693.3,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 327.6,
+          "mean_gap_ub": 0.0609529181363729,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 333.51275956400787,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_13_ce32",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_13_ce32/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_13_ce32/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_13_ce32/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    },
+    {
+      "policy_idx": 14,
+      "ce_iter": 33,
+      "benchmark": "ta",
+      "n_instances": 80,
+      "mean_makespan": 2668.5125,
+      "mean_bks": 2366.475,
+      "mean_makespan_diff": 302.0375,
+      "std_makespan_diff": 94.73481985917321,
+      "median_makespan_diff": 282.0,
+      "max_makespan_diff": 513.0,
+      "mean_gap_ub": 0.14804035404783736,
+      "std_gap_ub": 0.05374618254938049,
+      "median_gap_ub": 0.15480504963491673,
+      "max_gap_ub": 0.2702400893355667,
+      "mean_gap_lb": 0.15139350848130734,
+      "n_bks_hits": 0,
+      "pct_bks_hits": 0.0,
+      "train_gap": 0.09946458692531823,
+      "val_gap": 0.08663313966766673,
+      "expert_usage": {
+        "E_work": 0.9992266297340393,
+        "E_wait": 0.0,
+        "E_nextload": 0.0007733951788395643
+      },
+      "by_size": {
+        "15x15": {
+          "n_instances": 10,
+          "mean_makespan": 1421.2,
+          "mean_bks": 1228.9,
+          "mean_makespan_diff": 192.3,
+          "mean_gap_ub": 0.15625129344489527,
+          "n_bks_hits": 0
+        },
+        "20x15": {
+          "n_instances": 10,
+          "mean_makespan": 1615.9,
+          "mean_bks": 1364.8,
+          "mean_makespan_diff": 251.1,
+          "mean_gap_ub": 0.18386757922828098,
+          "n_bks_hits": 0
+        },
+        "20x20": {
+          "n_instances": 10,
+          "mean_makespan": 1878.9,
+          "mean_bks": 1617.3,
+          "mean_makespan_diff": 261.6,
+          "mean_gap_ub": 0.16188365117641274,
+          "n_bks_hits": 0
+        },
+        "30x15": {
+          "n_instances": 10,
+          "mean_makespan": 2126.1,
+          "mean_bks": 1790.0,
+          "mean_makespan_diff": 336.1,
+          "mean_gap_ub": 0.18863040784220386,
+          "n_bks_hits": 0
+        },
+        "30x20": {
+          "n_instances": 10,
+          "mean_makespan": 2315.7,
+          "mean_bks": 1947.4,
+          "mean_makespan_diff": 368.3,
+          "mean_gap_ub": 0.1894199592184329,
+          "n_bks_hits": 0
+        },
+        "50x15": {
+          "n_instances": 10,
+          "mean_makespan": 3099.8,
+          "mean_bks": 2773.8,
+          "mean_makespan_diff": 326.0,
+          "mean_gap_ub": 0.11796732846425666,
+          "n_bks_hits": 0
+        },
+        "50x20": {
+          "n_instances": 10,
+          "mean_makespan": 3206.0,
+          "mean_bks": 2843.9,
+          "mean_makespan_diff": 362.1,
+          "mean_gap_ub": 0.12699914773231796,
+          "n_bks_hits": 0
+        },
+        "100x20": {
+          "n_instances": 10,
+          "mean_makespan": 5684.5,
+          "mean_bks": 5365.7,
+          "mean_makespan_diff": 318.8,
+          "mean_gap_ub": 0.059303465275898457,
+          "n_bks_hits": 0
+        }
+      },
+      "baseline_makespans": {
+        "MWKR": 2914.5125,
+        "MOPNR": 2907.6,
+        "FIFO": 3022.8875,
+        "SPT": 3921.9
+      },
+      "baseline_gaps": {
+        "MWKR": 0.26071095179357284,
+        "MOPNR": 0.25880024398872,
+        "FIFO": 0.32171615576799595,
+        "SPT": 0.6730403367261327
+      },
+      "baseline_makespan_diffs": {
+        "MWKR": 548.0375,
+        "MOPNR": 541.125,
+        "FIFO": 656.4125,
+        "SPT": 1555.425
+      },
+      "eval_elapsed_s": 333.5372567630111,
+      "policy_dir": "results/final/multiseed_makespan/seed_0/test_ta/policy_14_ce33",
+      "spec_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_14_ce33/spec.json",
+      "csv_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_14_ce33/eval_per_instance.csv",
+      "summary_file": "results/final/multiseed_makespan/seed_0/test_ta/policy_14_ce33/eval_summary.json",
+      "plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.pdf",
+      "plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_convergence.png",
+      "gap_plot_pdf": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.pdf",
+      "gap_plot_png": "results/final/multiseed_makespan/seed_0/plots/taillard_test_gap_convergence.png",
+      "history_file": "results/final/multiseed_makespan/seed_0/test_ta/history.jsonl"
+    }
+  ],
+  "credit_report": {
+    "llm_calls": 63,
+    "key_label": "redacted",
+    "key_limit": 150,
+    "key_usage_start": 16.099982175,
+    "key_usage_end": 18.894873408,
+    "key_credits_used": 2.7948912329999978,
+    "key_limit_remaining": 131.105126592,
+    "account_total_credits": 2830.0,
+    "account_usage_start": 2806.301524444,
+    "account_usage_end": 2809.096415677,
+    "account_credits_used": 2.7948912330002713,
+    "account_remaining_credits": 20.903584322999905,
+    "errors": []
+  },
+  "hypothesis_history": [
+    {
+      "ce_iter": 1,
+      "ver_iter": 1,
+      "hypothesis": "A three-expert gated MoE: MWKR-dominant expert for early/mid scheduling, SPT-based expert for high-conflict tie-breaking, and a wait-based expert for bottleneck machines. Gate routes by progress, conflict_frac, and load_ratio.",
+      "status": "accepted",
+      "val_gap": 0.2124049565139013
+    },
+    {
+      "ce_iter": 2,
+      "ver_iter": 1,
+      "hypothesis": "MWKR primary (with waited-job tie-break), SPT for high conflict, wait for bottleneck",
+      "status": "rejected",
+      "val_gap": 0.2240393053210256
+    },
+    {
+      "ce_iter": 3,
+      "ver_iter": 1,
+      "hypothesis": "Replace the weak SPT-based expert with a late-stage finish expert that prioritizes jobs with high job_progress (almost done) when scheduling is in late stage (progress > 0.7). This should reduce makespan by finishing jobs earlier and freeing resources.",
+      "status": "rejected",
+      "val_gap": 0.21454069400761477
+    },
+    {
+      "ce_iter": 4,
+      "ver_iter": 2,
+      "hypothesis": "Add an idle-time penalty to the bottleneck wait expert to avoid dispatching jobs that would leave the bottleneck machine idle, while fixing formal claims to match the actual gate behavior.",
+      "status": "accepted",
+      "val_gap": 0.18316154222683467
+    },
+    {
+      "ce_iter": 5,
+      "ver_iter": 1,
+      "hypothesis": "Widen the bottleneck wait expert's gate to route more late-stage decisions to the best-performing expert (E_wait), reducing reliance on the weaker E_nextload expert.",
+      "status": "accepted",
+      "val_gap": 0.17966851454302982
+    },
+    {
+      "ce_iter": 6,
+      "ver_iter": 1,
+      "hypothesis": "MWKR-dominant expert for early/mid scheduling, wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck (next_load) expert for non-bottleneck machines with a tightened gate region to reduce reliance on the weakest expert.",
+      "status": "rejected",
+      "val_gap": 0.18303373622137376
+    },
+    {
+      "ce_iter": 7,
+      "ver_iter": 1,
+      "hypothesis": "MWKR-dominant expert (now with a waited-job tie-break) for early/mid scheduling, wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck (next_load) expert for non-bottleneck machines.",
+      "status": "rejected",
+      "val_gap": 0.18158764973550717
+    },
+    {
+      "ce_iter": 8,
+      "ver_iter": 1,
+      "hypothesis": "Improve the weakest expert (E_nextload, standalone gap 22.9%) by extending its downstream look-ahead with the currently unread next_pt feature: a job whose next operation is long will occupy the next machine longer, so dispatching it earlier keeps downstream machines busy and reduces makespan. This is a single, generalizable expert upgrade rather than a gate tweak.",
+      "status": "accepted",
+      "val_gap": 0.17688607707564116
+    },
+    {
+      "ce_iter": 9,
+      "ver_iter": 1,
+      "hypothesis": "The bottleneck wait expert has the best standalone gap, so routing a larger share of moderate-to-high load_ratio decisions to it should improve makespan without adding new features.",
+      "status": "rejected",
+      "val_gap": 0.18020184711923637
+    },
+    {
+      "ce_iter": 10,
+      "ver_iter": 1,
+      "hypothesis": "The weakest expert E_nextload fires on non-bottleneck machines but ignores machine idle time; adding the existing idle-penalty unit to E_nextload should reduce its standalone gap and improve makespan without gate changes.",
+      "status": "accepted",
+      "val_gap": 0.1762916147357755
+    },
+    {
+      "ce_iter": 11,
+      "ver_iter": 1,
+      "hypothesis": "The dominant expert E_work (44.3% usage, worst standalone gap 21.6%) ignores machine idle time. Adding the existing idle-penalty unit to E_work \u2014 mirroring the accepted CE4 (E_wait) and CE10 (E_nextload) edits \u2014 should reduce its standalone gap and improve overall makespan without touching gates or other experts.",
+      "status": "accepted",
+      "val_gap": 0.16608135905071958
+    },
+    {
+      "ce_iter": 12,
+      "ver_iter": 2,
+      "hypothesis": "E_work is now the strongest expert (standalone gap 16.6%) yet its progress-based gate only lets it win for roughly the first half of the schedule. Widening E_work's gate intercept routes more mid/late decisions to the best-performing expert and away from the weakest expert (E_nextload, 20.1%), improving makespan without changing any unit or expert weights.",
+      "status": "accepted",
+      "val_gap": 0.16221657392856725
+    },
+    {
+      "ce_iter": 13,
+      "ver_iter": 1,
+      "hypothesis": "The dominant expert E_work (65.2% usage, best standalone gap 16.6%) already uses downstream load (next_load) but ignores downstream operation duration (next_pt). Adding the proven next_pt look-ahead to E_work strengthens the highest-traffic expert, so a job whose next operation is long is dispatched earlier to keep downstream machines busy.",
+      "status": "rejected",
+      "val_gap": 0.18239580651037557
+    },
+    {
+      "ce_iter": 14,
+      "ver_iter": 1,
+      "hypothesis": "The dominant expert E_work (65% usage, best standalone gap 16.6%) already uses work_left and next_load linearly, but a job that is simultaneously high on both (lots of remaining work AND a heavily loaded next machine) is the most critical to dispatch early. Adding a nonlinear AND-interaction unit min(u_work, u_nextload) to E_work captures this complementary signal without disturbing the linear terms or gates.",
+      "status": "rejected",
+      "val_gap": 0.1670869337378283
+    },
+    {
+      "ce_iter": 15,
+      "ver_iter": 1,
+      "hypothesis": "E_work is the strongest expert (standalone gap 16.6%) but its progress-based gate only lets it win early/mid. Increasing its gate intercept from 1.0 to 1.2 routes more mid/late decisions to the best-performing expert, taking traffic away from the weaker E_wait (18.9%) and E_nextload (18.2%) experts, improving makespan without changing any unit or expert weights.",
+      "status": "accepted",
+      "val_gap": 0.15218871606162607
+    },
+    {
+      "ce_iter": 16,
+      "ver_iter": 1,
+      "hypothesis": "E_work remains the strongest standalone expert (16.6%) and the dominant router (81.2% usage), while E_wait (18.9%) and E_nextload (18.2%) are weaker. The previous two accepted gate widenings (0.8->1.0, 1.0->1.2) each shifted traffic toward E_work and improved validation gap, with the most recent giving the largest gain (-0.0100). Continuing this proven direction by raising E_work's gate intercept to 1.4 should route more mid/late decisions to the best expert while keeping E_wait (bottleneck, last ~20%) and E_nextload (low-load late) alive as complementary overrides.",
+      "status": "accepted",
+      "val_gap": 0.1474968394675282
+    },
+    {
+      "ce_iter": 17,
+      "ver_iter": 1,
+      "hypothesis": "E_work remains the strongest standalone expert (16.6%) and the dominant router (92% usage), while E_wait (18.9%) and E_nextload (18.2%) are weaker. The previous three accepted gate widenings (0.8->1.0, 1.0->1.2, 1.2->1.4) each shifted traffic toward E_work and improved validation gap. Continuing this proven direction by raising E_work's gate intercept from 1.4 to 1.6 should route more mid/late decisions to the best expert while keeping E_wait and E_nextload as complementary overrides.",
+      "status": "accepted",
+      "val_gap": 0.13918620532471274
+    },
+    {
+      "ce_iter": 18,
+      "ver_iter": 1,
+      "hypothesis": "E_work is the strongest expert (16.6% standalone) and now routes ~100% of decisions, so the gate-widening lever is saturated. To break the plateau, improve E_work itself by adding the currently unread current-op processing time p as a mild SPT-like tie-break: among jobs with similar remaining work, prefer the one whose current operation is shorter, freeing the bottleneck machine sooner and increasing scheduling flexibility.",
+      "status": "accepted",
+      "val_gap": 0.09512039723209863
+    },
+    {
+      "ce_iter": 19,
+      "ver_iter": 1,
+      "hypothesis": "E_work now routes ~100% of decisions and is the strongest expert, so the gate lever is saturated. The dominant expert still ignores the wait signal: among jobs competing for the bottleneck machine, the one that has been ready and waiting longest should be dispatched first (FIFO-like) to reduce blocking. Adding the existing u_wait unit to E_work with a mild positive weight brings this complementary signal into the dominant expert without touching gates or other experts.",
+      "status": "rejected",
+      "val_gap": 0.13037267267183733
+    },
+    {
+      "ce_iter": 20,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and is the strongest expert, so the gate lever is saturated and the only way forward is to enrich E_work itself. The previous accepted gain (CE18) came from adding a new signal (SPT). I now add a genuinely new NONLINEAR interaction: an 'and' unit u_work_nextload = min(u_work, u_nextload) that rewards jobs which are simultaneously high on remaining work AND on downstream machine load \u2014 a conjunctive 'bottleneck job' signal that the existing linear terms cannot express. This is the recommended plateau-escape (interaction unit) and does not repeat any previously rejected linear addition.",
+      "status": "rejected",
+      "val_gap": 0.10200920978600658
+    },
+    {
+      "ce_iter": 21,
+      "ver_iter": 1,
+      "hypothesis": "E_work is the dominant expert (99.9% usage, standalone gap 11.2%) and the gate lever is saturated. The MOPNR signal (ops_left) is currently underweighted at 0.5 relative to work_left. Increasing its weight to 0.8 should better prioritize jobs with many remaining operations, improving makespan especially on larger instances where routing complexity is higher.",
+      "status": "rejected",
+      "val_gap": 0.09766202544932417
+    },
+    {
+      "ce_iter": 22,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate lever is saturated. The largest regret cluster cl_1 (30.8% of total regret) shows E_work choosing jobs with higher next_pt (deltas +1.72, +1.68) that are wrong, because E_work reads work_left and next_load but never next_pt. Adding a mild negative next_pt term to E_work lets it avoid jobs whose long downstream operation is not actually the bottleneck driver, addressing the dominant missing_rule cluster without touching gates or other experts.",
+      "status": "rejected",
+      "val_gap": 0.11713444826021845
+    },
+    {
+      "ce_iter": 23,
+      "ver_iter": 1,
+      "hypothesis": "The gate lever is saturated (E_work routes ~100%) and repeated expert enrichments (wait, next_pt, ops_left weight, and-unit) have all been rejected. The 34% gate_error failure share (cl_4/cl_5) shows hard-gate cliffs misroute decisions where E_wait/E_nextload would be correct. Switching to soft routing blends the three experts smoothly by context, letting E_wait and E_nextload contribute in their regions without abrupt hard-gate overrides.",
+      "status": "rejected",
+      "val_gap": 0.1264882456456214
+    },
+    {
+      "ce_iter": 24,
+      "ver_iter": 1,
+      "hypothesis": "E_work dominates ~100% of decisions and the gate-widening lever is saturated, while 85% of fatal t* occur early and the dominant missing_rule clusters (cl_1/cl_2/cl_3) all show E_work over-prioritizing 'large' jobs (higher work_left/p/next_pt) in the early phase. Adding a specialized early-phase expert (progress < ~0.3) with a MOPNR-dominant + downstream-load + mild-SPT rule gives the early decisions a distinct, more balanced discriminator without disturbing the proven E_work rule for mid/late scheduling.",
+      "status": "rejected",
+      "val_gap": 0.10238222691737493
+    },
+    {
+      "ce_iter": 25,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate lever is saturated; repeated single-feature enrichments (wait, next_pt, ops_left weight) and soft routing were all rejected. The untried plateau-escape direction is a nonlinear fan-in interaction unit. Adding an and-unit u_work_ops = min(work_left, ops_left) to E_work gives a robust, scale-free 'job size' signal that is high only when a job is large in BOTH remaining work and remaining operations, sharpening the dominant expert's discrimination without touching gates or other experts.",
+      "status": "rejected",
+      "val_gap": 0.10023710966115965
+    },
+    {
+      "ce_iter": 26,
+      "ver_iter": 1,
+      "hypothesis": "E_work dominates ~100% of decisions and the gate-widening lever is saturated, but 34% of fatal decisions are gate_errors (cl_4/cl_5) where E_wait is the correct expert at high load_ratio (0.78-0.89) and low progress (0.10-0.22). E_wait is currently dead because E_work's high intercept (1.6) always overrides it. Reviving E_wait with a steeper, higher-intercept load_ratio gate lets it fire precisely on bottleneck machines in the early/mid phase, capturing those gate_error decisions without broadly re-routing traffic away from the strongest expert.",
+      "status": "rejected",
+      "val_gap": 0.1562594811790311
+    },
+    {
+      "ce_iter": 27,
+      "ver_iter": 1,
+      "hypothesis": "E_work dominates ~100% of decisions and the gate-widening lever is saturated; single-feature enrichments (wait, next_pt, ops_left weight), soft routing, the early-phase expert, the E_wait revival, and the and-unit interaction have all been rejected. The one feature never read by any unit is job_progress (fraction of a job's ops already completed). Adding a mild positive job_progress term to the dominant expert gives it a genuinely new, scale-free discriminator \u2014 among jobs with similar remaining work, prefer the one closer to completion so its machine is freed sooner and the schedule tail shrinks \u2014 without disturbing the proven MWKR/MOPNR core or any gate.",
+      "status": "rejected",
+      "val_gap": 0.097487823595611
+    },
+    {
+      "ce_iter": 28,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate lever is saturated, so the only path is to improve E_work itself. The counterexamples show the dominant missing_rule failures (cl_3.1/cl_3.2 at progress=0.02, mload 0.85-0.99) occur where the chosen job has a LOWER next_load than the correct job (negative next_load deltas, negative u_nextload contribution). next_load is the most under-weighted positive core feature in E_work (0.3 vs work_left 1.0, ops_left 0.5, idle 0.5). Rebalancing it upward strengthens the downstream-bottleneck look-ahead in the dominant expert, which is a standard, generalizable JSSP signal, without touching gates or other experts.",
+      "status": "rejected",
+      "val_gap": 0.09863639140980401
+    },
+    {
+      "ce_iter": 29,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated, so the only path is to improve E_work itself. The counterexamples show the SPT-like p penalty is too weak: in cl_2.2 the chosen job wins by only 0.032 despite a +3.14 p disadvantage (u_p only -0.353 against), and in cl_5 the correct job has lower p (u_p +0.234 favoring chosen). Strengthening E_work's p coefficient from -0.2 to -0.3 flips cl_2.2 toward the correct shorter-op job while reinforcing cl_5, freeing the bottleneck machine sooner.",
+      "status": "rejected",
+      "val_gap": 0.09889270706112356
+    },
+    {
+      "ce_iter": 30,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate lever is saturated, so the only path is to improve E_work itself. The largest regret cluster cl_1 (30.8% of total regret, all fatal t* early) shows the chosen job consistently has a much higher next_pt (deltas +1.72, +1.68) than the optimal job, while E_work currently reads no next_pt signal at all. Adding a mild negative next_pt term to the dominant expert penalizes jobs whose next operation is long, so the machine is freed sooner and the schedule tail shrinks \u2014 a clean, untried, generalizable discriminator that directly targets the largest failure cluster.",
+      "status": "rejected",
+      "val_gap": 0.13231063470851886
+    },
+    {
+      "ce_iter": 31,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated. Across all three missing_rule clusters (cl_1 30.8%, cl_2 12.4%, cl_3 11.4% = 54.6% of total regret), the dominant unit u_work is the top contributor to the WRONG choice, and cl_3 explicitly reports the chosen job has higher work_left than the optimal. This indicates E_work's work_left weight (1.0) is over-dominant relative to its complementary signals (ops_left 0.5, next_load 0.3, idle 0.5, p 0.2), which the counterexamples show push toward the optimal job but too weakly. Rebalancing work_left down to 0.75 lets those complementary signals carry more weight without changing any unit, gate, or other expert.",
+      "status": "accepted",
+      "val_gap": 0.09446380682141377
+    },
+    {
+      "ce_iter": 32,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated, so the only path is to improve E_work itself. The accepted CE31 rebalance (work_left 1.0->0.75) confirmed that u_work is over-dominant relative to its complementary signals (ops_left, next_load, idle, p), which the counterexamples showed push toward the optimal job but too weakly. Continuing this proven direction by reducing work_left further to 0.6 lets the complementary signals carry more relative weight, without changing any unit, gate, or other expert.",
+      "status": "accepted",
+      "val_gap": 0.09197633382074505
+    },
+    {
+      "ce_iter": 33,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated. The accepted CE31 (work_left 1.0->0.75) and CE32 (0.75->0.6) rebalances both improved validation gap, with the second giving the larger gain (-0.0025), confirming that u_work is over-dominant relative to its complementary signals (ops_left, next_load, idle, p) which the counterexamples showed push toward the optimal job but too weakly. Continuing this proven direction by reducing work_left further to 0.45 lets the complementary signals carry more relative weight, without changing any unit, gate, or other expert.",
+      "status": "accepted",
+      "val_gap": 0.08663313966766673
+    },
+    {
+      "ce_iter": 34,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated. The accepted CE31 (1.0->0.75), CE32 (0.75->0.6), and CE33 (0.6->0.45) rebalances each improved validation gap, with accelerating gains (-0.0007, -0.0025, -0.0053), confirming that u_work is over-dominant relative to its complementary signals (ops_left, next_load, idle, p) which the counterexamples showed push toward the optimal job but too weakly. Continuing this proven direction by reducing work_left further to 0.3 lets the complementary signals carry more relative weight, without changing any unit, gate, or other expert.",
+      "status": "rejected",
+      "val_gap": 0.09415403066710783
+    },
+    {
+      "ce_iter": 35,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and both the gate-widening and work_left-rebalance levers are saturated (CE34 rejected). The remaining path is to enrich E_work with a genuinely new, generalizable signal. E_work currently uses work_left, ops_left, next_load, idle, and p, but ignores the downstream-operation-duration look-ahead next_pt. Adding a mild positive next_pt term lets E_work prefer jobs whose following operation is long, keeping the next machine busy and improving flow on the larger instances (12x8, 10x10, 15x10) where gaps are worst.",
+      "status": "rejected",
+      "val_gap": 0.14146145933196183
+    },
+    {
+      "ce_iter": 36,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes all decisions and the work_left-rebalance lever is saturated around 0.45 (0.3 rejected). A distinct complementary signal currently ignored by the dominant expert is wait time: jobs that have been waiting longer for the bottleneck machine should be dispatched first to reduce starvation and flow-time accumulation. Adding a mild positive wait term to E_work should improve makespan without disturbing the proven MWKR/MOPNR/idle balance.",
+      "status": "rejected",
+      "val_gap": 0.13894754796214034
+    },
+    {
+      "ce_iter": 37,
+      "ver_iter": 1,
+      "hypothesis": "Hard routing has saturated: E_work's always-active gate (1.6 - progress > 0 for all progress in [0,1]) makes it win every decision, so E_wait and E_nextload are dead despite the counterexamples showing they would have chosen correctly in the early high-load-ratio gate_error clusters (cl_2 at load_ratio=0.854, cl_5 at load_ratio=0.922). Switching to soft routing blends the three experts smoothly by their gate logits, letting E_wait/E_nextload contribute in their regions without hard-gate cliffs, while keeping E_work dominant.",
+      "status": "rejected",
+      "val_gap": 0.13041609775175994
+    },
+    {
+      "ce_iter": 38,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes 100% of decisions because its gate (1.6 - progress) is always active, making E_wait and E_nextload dead despite the counterexamples showing they would choose correctly in 38.1% of failures (gate_error clusters cl_2, cl_5) at early progress (~0.14) and high load_ratio (0.85-0.92). Adding a load_ratio penalty to E_work's gate makes it yield to E_wait precisely in that early high-load-ratio region, fixing the gate_error failures without the broad blending that CE37's soft routing applied.",
+      "status": "rejected",
+      "val_gap": 0.15925328160206792
+    },
+    {
+      "ce_iter": 39,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and both the gate-widening and work_left-rebalance levers are saturated (CE34 rejected). The counterexample summary identifies the currently unread job_progress feature as the single largest discriminator in cl_3.1 (delta_sigma=-1.41; chosen job_progress=0 vs optimal=0.4) and notes it is unread in 1/5 instances of both cl_3 and cl_5. Adding a mild positive job_progress term to E_work lets the dominant expert prefer jobs that are further along (fewer remaining ops), which the counterexamples show is the direction of the optimal choice, without disturbing the proven MWKR/MOPNR/idle balance.",
+      "status": "rejected",
+      "val_gap": 0.08865606935931179
+    },
+    {
+      "ce_iter": 40,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and both the gate-widening and work_left-rebalance levers are saturated (CE34 rejected; CE35/36/39 feature additions rejected). The counterexample summary shows no single raw feature dominates the optimal choice across clusters, so the remaining clean, generalizable move is to import a currently quarantined signal into the dominant expert: the `wait` feature (used only by the dead E_wait expert) measures how long a candidate job has been starved for the bottleneck machine. Adding a mild positive wait term to E_work lets the dominant expert break ties toward starved jobs, reducing their downstream blocking without disturbing the proven MWKR/MOPNR/idle/p balance.",
+      "status": "rejected",
+      "val_gap": 0.14869542022237853
+    },
+    {
+      "ce_iter": 41,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and both the gate-widening and work_left-rebalance levers are saturated (CE34 rejected). The counterexample summary shows that across the three largest missing_rule clusters (cl_1 26.2%, cl_3, cl_4), the dominant unit u_work is the top wrong-way contributor, while the SPT-like u_p term consistently pushes AWAY from the chosen (wrong) job but too weakly to overcome u_work. In cl_3 the chosen job has higher p (u_p=-0.191) and in cl_4 the chosen job has higher p (u_p=-0.0633), i.e. the optimal job tends to have a shorter current operation. Strengthening the existing SPT tie-break in E_work (u_p coefficient -0.2 -> -0.4) lets this proven complementary signal carry more relative weight against the over-dominant MWKR term, without changing any unit, gate, other expert, or claim.",
+      "status": "rejected",
+      "val_gap": 0.1329231242502012
+    },
+    {
+      "ce_iter": 42,
+      "ver_iter": 1,
+      "hypothesis": "The dominant expert E_work routes 100% of decisions and its gate (1.6 - progress) is always active, so the gate-widening and work_left-rebalance levers are saturated. Counterexamples show fatal t* is 92.9% early (progress 0.02-0.24) and that early the optimal job tends to be 'smaller' (lower work_left, lower p, lower next_pt) while E_work's MWKR bias is over-dominant. Adding a specialized early-phase expert E_early that fires only for progress < 0.2, down-weights MWKR and emphasizes SPT (p) and MOPNR (ops_left), should improve early decisions without disturbing the proven E_work balance for mid/late decisions.",
+      "status": "rejected",
+      "val_gap": 0.09133531870287168
+    },
+    {
+      "ce_iter": 43,
+      "ver_iter": 1,
+      "hypothesis": "The dominant E_work expert is wrong in the gate_error clusters, which occur at high bottleneck load and elevated conflict_frac, where E_wait would have chosen correctly. Expanding E_wait's gate specifically into the high-load_ratio + high-conflict_frac regime should recover those mid-schedule decisions while leaving E_work dominant for low/moderate bottleneck load.",
+      "status": "rejected",
+      "val_gap": 0.13554020841393843
+    },
+    {
+      "ce_iter": 44,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening and work_left-rebalance levers are saturated (work_left=0.45; further reduction to 0.3 and adding p/job_progress/next_pt were all rejected). The counterexamples show the optimal job's distinguishing features are context-dependent (cl_2 wants lower work_left/p; cl_3 wants higher), so the only safe lever left is improving E_work's decision surface itself with a nonlinear interaction rather than another single-feature linear term. Specifically, a job that is simultaneously strong in BOTH remaining work AND downstream machine load is a genuine critical-path job; E_work currently approximates this only with independent additive terms (u_work 0.45, u_nextload 0.3). Adding a fan-in-2 'and' unit min(u_work, u_nextload) rewards this joint condition without disturbing the proven work_left balance.",
+      "status": "rejected",
+      "val_gap": 0.09261860338841083
+    },
+    {
+      "ce_iter": 45,
+      "ver_iter": 1,
+      "hypothesis": "The dominant E_work expert routes ~100% of decisions and its work_left rebalance is saturated at 0.45. Counterexamples show fatal t* is 92.9% early and the optimal job early is consistently 'smaller' (lower p in cl_3, lower next_pt in cl_1, lower work_left in cl_4), while E_work's independent additive terms cannot express the joint condition 'long current op AND long next op'. Adding a fan-in-2 'and' unit u_pn = min(u_p, u_nextpt) with a negative weight penalizes jobs that are simultaneously long in both the current and next operation, a genuine critical-path interaction that independent linear terms miss.",
+      "status": "rejected",
+      "val_gap": 0.15957261901321004
+    },
+    {
+      "ce_iter": 46,
+      "ver_iter": 1,
+      "hypothesis": "The counterexamples show a consistent early-phase pattern: across cl_1 (26.2% regret), cl_3 (16.7%) and cl_4 (12.3%) \u2014 all missing_rule and entirely early (fatal t* 92.9% early) \u2014 the optimal job has LOWER work_left (u_work pushes toward the wrong chosen job in all three), and additionally lower p (cl_3) and lower next_pt (cl_1). E_work's global work_left=0.45 is at a local optimum, so the correction must be context-dependent: add a specialized EARLY expert that prefers smaller jobs (least work remaining, short current op, short next op) and gate it to fire only in the first ~20% of the schedule, where the counterexamples concentrate.",
+      "status": "rejected",
+      "val_gap": 0.12423123374534947
+    },
+    {
+      "ce_iter": 47,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening and work_left-rebalance levers are saturated. The two gate_error clusters (cl_2, cl_5) are dominated by E_work but a non-selected expert (E_wait) would have been correct, and E_wait is wait-dominant. E_work currently does not read the wait feature at all, so it cannot distinguish jobs that have been waiting for the bottleneck machine. Adding a mild wait term to E_work brings this unread feature into the dominant expert, letting it prefer jobs that have waited without changing the gate or any other expert.",
+      "status": "rejected",
+      "val_gap": 0.14869542022237853
+    },
+    {
+      "ce_iter": 48,
+      "ver_iter": 1,
+      "hypothesis": "E_work routes ~100% of decisions because its gate (1.6 - progress) is always active, so E_wait and E_nextload are dead. The two gate_error clusters cl_2 (load_ratio=0.854, progress=0.141) and cl_5 (load_ratio=0.922, progress=0.147) are exactly the high-bottleneck-load, low-progress region where a non-selected expert (E_wait / E_nextload) would have been correct. Making E_work's gate load_ratio-sensitive lets it yield precisely at extreme bottleneck load while remaining dominant elsewhere.",
+      "status": "rejected",
+      "val_gap": 0.15925328160206792
+    }
+  ],
+  "accepted_history": [
+    {
+      "ce_iter": 17,
+      "status": "accepted",
+      "train_gap": 0.16607952461617617,
+      "val_gap": 0.13918620532471274,
+      "val_makespan": 834.2333333333333,
+      "delta_vs_incumbent": -0.008310634142815465,
+      "hypothesis": "E_work remains the strongest standalone expert (16.6%) and the dominant router (92% usage), while E_wait (18.9%) and E_nextload (18.2%) are weaker. The previous three accepted gate widenings (0.8->1.0, 1.0->1.2, 1.2->1.4) each shifted traffic toward E_work and improved validation gap. Continuing this proven direction by raising E_work's gate intercept from 1.4 to 1.6 should route more mid/late decisions to the best expert while keeping E_wait and E_nextload as complementary overrides.",
+      "reasoning": "Single focused gate refinement: raise E_work's progress-gate intercept from 1.4 to 1.6. This is the same clean, generalizable mechanism that produced the recent accepted gains, shifting traffic away from the weaker E_wait (18.9%) and E_nextload (18.2%) experts toward the best standalone expert E_work (16.6%). No units, expert weights, other gates, or claims are modified, so all 8 existing Z3 monotone claims remain valid.",
+      "target": [],
+      "warnings": [
+        "Dead expert 'E_wait': never selected over the valid context domain."
+      ],
+      "diff_vs_incumbent": [],
+      "policy_summary": {
+        "type": "named_gated_moe",
+        "version": 1,
+        "strategy": "MWKR-dominant expert for early/mid scheduling (with idle penalty), wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck expert with next-op look-ahead, idle penalty, and MOPNR signal for non-bottleneck machines. E_work's gate intercept is widened further to route more mid/late decisions to the best-performing expert.",
+        "routing": "hard",
+        "temperature": 1.0,
+        "units": [
+          {
+            "name": "u_work",
+            "kind": "relu",
+            "w": {
+              "work_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "work_left": 1
+            },
+            "why": "MWKR signal"
+          },
+          {
+            "name": "u_ops",
+            "kind": "relu",
+            "w": {
+              "ops_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "ops_left": 1
+            },
+            "why": "MOPNR signal"
+          },
+          {
+            "name": "u_wait",
+            "kind": "relu",
+            "w": {
+              "wait": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "wait": 1
+            },
+            "why": "waited jobs"
+          },
+          {
+            "name": "u_nextload",
+            "kind": "relu",
+            "w": {
+              "next_load": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_load": 1
+            },
+            "why": "downstream machine load"
+          },
+          {
+            "name": "u_idle_neg",
+            "kind": "linear",
+            "w": {
+              "idle": -1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "idle": -1
+            },
+            "why": "penalize machine idle"
+          },
+          {
+            "name": "u_nextpt",
+            "kind": "relu",
+            "w": {
+              "next_pt": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_pt": 1
+            },
+            "why": "downstream operation duration look-ahead"
+          }
+        ],
+        "experts": [
+          {
+            "name": "E_work",
+            "a": {
+              "u_work": 1.0,
+              "u_ops": 0.5,
+              "u_nextload": 0.3,
+              "u_idle_neg": 0.5
+            },
+            "signs": {
+              "u_work": 1,
+              "u_ops": 1,
+              "u_nextload": 1,
+              "u_idle_neg": 1
+            },
+            "why": "MWKR-dominant with idle penalty to avoid leaving the machine idle"
+          },
+          {
+            "name": "E_wait",
+            "a": {
+              "u_wait": 1.0,
+              "u_work": 0.5,
+              "u_idle_neg": 0.5
+            },
+            "signs": {
+              "u_wait": 1,
+              "u_work": 1,
+              "u_idle_neg": 1
+            },
+            "why": "wait-based FIFO with idle penalty"
+          },
+          {
+            "name": "E_nextload",
+            "a": {
+              "u_nextload": 1.0,
+              "u_work": 0.5,
+              "u_nextpt": 0.4,
+              "u_idle_neg": 0.5,
+              "u_ops": 0.3
+            },
+            "signs": {
+              "u_nextload": 1,
+              "u_work": 1,
+              "u_nextpt": 1,
+              "u_idle_neg": 1,
+              "u_ops": 1
+            },
+            "why": "downstream-bottleneck look-ahead extended with next-op duration, idle penalty, and MOPNR signal"
+          }
+        ],
+        "gate": {
+          "E_work": {
+            "w": {
+              "progress": -1.0
+            },
+            "b": 1.6,
+            "signs": {
+              "progress": -1
+            },
+            "why": "active early/mid; intercept widened further to route more mid/late decisions to the best-performing expert"
+          },
+          "E_wait": {
+            "w": {
+              "load_ratio": 1.0
+            },
+            "b": -0.4,
+            "signs": {
+              "load_ratio": 1
+            },
+            "why": "active when m* is the bottleneck"
+          },
+          "E_nextload": {
+            "w": {
+              "load_ratio": -1.0
+            },
+            "b": 0.8,
+            "signs": {
+              "load_ratio": -1
+            },
+            "why": "active when m* is not the bottleneck"
+          }
+        },
+        "claims": [
+          {
+            "id": "C1",
+            "type": "monotone",
+            "feature": "work_left",
+            "direction": "increasing",
+            "scope": "E_work",
+            "why": "MWKR: more work left -> higher score"
+          },
+          {
+            "id": "C2",
+            "type": "monotone",
+            "feature": "wait",
+            "direction": "increasing",
+            "scope": "E_wait",
+            "why": "waited jobs prioritized"
+          },
+          {
+            "id": "C5",
+            "type": "monotone",
+            "feature": "next_load",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs whose next machine is loaded are prioritized"
+          },
+          {
+            "id": "C7",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_wait",
+            "why": "higher idle time lowers score to avoid machine idle"
+          },
+          {
+            "id": "C8",
+            "type": "monotone",
+            "feature": "next_pt",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs with a longer next operation are prioritized to keep downstream machines busy"
+          },
+          {
+            "id": "C9",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_nextload",
+            "why": "non-bottleneck expert also avoids dispatching jobs that would leave the machine idle"
+          },
+          {
+            "id": "C10",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "dominant early/mid expert also penalizes jobs that would leave the machine idle"
+          },
+          {
+            "id": "C11",
+            "type": "monotone",
+            "feature": "ops_left",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "MOPNR: jobs with more remaining operations are prioritized on non-bottleneck machines"
+          }
+        ]
+      }
+    },
+    {
+      "ce_iter": 18,
+      "status": "accepted",
+      "train_gap": 0.11172668160758507,
+      "val_gap": 0.09512039723209863,
+      "val_makespan": 802.3,
+      "delta_vs_incumbent": -0.04406580809261411,
+      "hypothesis": "E_work is the strongest expert (16.6% standalone) and now routes ~100% of decisions, so the gate-widening lever is saturated. To break the plateau, improve E_work itself by adding the currently unread current-op processing time p as a mild SPT-like tie-break: among jobs with similar remaining work, prefer the one whose current operation is shorter, freeing the bottleneck machine sooner and increasing scheduling flexibility.",
+      "reasoning": "Single focused expert upgrade: add a new relu unit u_p = relu(p) and include it in E_work with a small negative weight (-0.2), plus a matching monotone-decreasing claim. All units, other experts, gates, and remaining claims are unchanged, so all prior Z3 claims stay valid. Drop the now-redundant C2 (E_wait wait monotone, dead expert) to stay within the 8-claim budget.",
+      "target": [],
+      "warnings": [
+        "Dead expert 'E_wait': never selected over the valid context domain."
+      ],
+      "diff_vs_incumbent": [],
+      "policy_summary": {
+        "type": "named_gated_moe",
+        "version": 1,
+        "strategy": "MWKR-dominant expert (with idle penalty and a mild SPT-like current-op tie-break) for essentially all decisions, wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck expert with next-op look-ahead for non-bottleneck machines.",
+        "routing": "hard",
+        "temperature": 1.0,
+        "units": [
+          {
+            "name": "u_work",
+            "kind": "relu",
+            "w": {
+              "work_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "work_left": 1
+            },
+            "why": "MWKR signal"
+          },
+          {
+            "name": "u_ops",
+            "kind": "relu",
+            "w": {
+              "ops_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "ops_left": 1
+            },
+            "why": "MOPNR signal"
+          },
+          {
+            "name": "u_wait",
+            "kind": "relu",
+            "w": {
+              "wait": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "wait": 1
+            },
+            "why": "waited jobs"
+          },
+          {
+            "name": "u_nextload",
+            "kind": "relu",
+            "w": {
+              "next_load": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_load": 1
+            },
+            "why": "downstream machine load"
+          },
+          {
+            "name": "u_idle_neg",
+            "kind": "linear",
+            "w": {
+              "idle": -1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "idle": -1
+            },
+            "why": "penalize machine idle"
+          },
+          {
+            "name": "u_nextpt",
+            "kind": "relu",
+            "w": {
+              "next_pt": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_pt": 1
+            },
+            "why": "downstream operation duration look-ahead"
+          },
+          {
+            "name": "u_p",
+            "kind": "relu",
+            "w": {
+              "p": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "p": 1
+            },
+            "why": "current-op processing time (SPT-like tie-break)"
+          }
+        ],
+        "experts": [
+          {
+            "name": "E_work",
+            "a": {
+              "u_work": 1.0,
+              "u_ops": 0.5,
+              "u_nextload": 0.3,
+              "u_idle_neg": 0.5,
+              "u_p": -0.2
+            },
+            "signs": {
+              "u_work": 1,
+              "u_ops": 1,
+              "u_nextload": 1,
+              "u_idle_neg": 1,
+              "u_p": -1
+            },
+            "why": "MWKR-dominant with idle penalty and a mild SPT-like current-op tie-break to free the bottleneck machine sooner"
+          },
+          {
+            "name": "E_wait",
+            "a": {
+              "u_wait": 1.0,
+              "u_work": 0.5,
+              "u_idle_neg": 0.5
+            },
+            "signs": {
+              "u_wait": 1,
+              "u_work": 1,
+              "u_idle_neg": 1
+            },
+            "why": "wait-based FIFO with idle penalty"
+          },
+          {
+            "name": "E_nextload",
+            "a": {
+              "u_nextload": 1.0,
+              "u_work": 0.5,
+              "u_nextpt": 0.4,
+              "u_idle_neg": 0.5,
+              "u_ops": 0.3
+            },
+            "signs": {
+              "u_nextload": 1,
+              "u_work": 1,
+              "u_nextpt": 1,
+              "u_idle_neg": 1,
+              "u_ops": 1
+            },
+            "why": "downstream-bottleneck look-ahead extended with next-op duration, idle penalty, and MOPNR signal"
+          }
+        ],
+        "gate": {
+          "E_work": {
+            "w": {
+              "progress": -1.0
+            },
+            "b": 1.6,
+            "signs": {
+              "progress": -1
+            },
+            "why": "active early/mid; intercept widened to route most decisions to the best-performing expert"
+          },
+          "E_wait": {
+            "w": {
+              "load_ratio": 1.0
+            },
+            "b": -0.4,
+            "signs": {
+              "load_ratio": 1
+            },
+            "why": "active when m* is the bottleneck"
+          },
+          "E_nextload": {
+            "w": {
+              "load_ratio": -1.0
+            },
+            "b": 0.8,
+            "signs": {
+              "load_ratio": -1
+            },
+            "why": "active when m* is not the bottleneck"
+          }
+        },
+        "claims": [
+          {
+            "id": "C1",
+            "type": "monotone",
+            "feature": "work_left",
+            "direction": "increasing",
+            "scope": "E_work",
+            "why": "MWKR: more work left -> higher score"
+          },
+          {
+            "id": "C5",
+            "type": "monotone",
+            "feature": "next_load",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs whose next machine is loaded are prioritized"
+          },
+          {
+            "id": "C7",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_wait",
+            "why": "higher idle time lowers score to avoid machine idle"
+          },
+          {
+            "id": "C8",
+            "type": "monotone",
+            "feature": "next_pt",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs with a longer next operation are prioritized to keep downstream machines busy"
+          },
+          {
+            "id": "C9",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_nextload",
+            "why": "non-bottleneck expert also avoids dispatching jobs that would leave the machine idle"
+          },
+          {
+            "id": "C10",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "dominant expert also penalizes jobs that would leave the machine idle"
+          },
+          {
+            "id": "C11",
+            "type": "monotone",
+            "feature": "ops_left",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "MOPNR: jobs with more remaining operations are prioritized on non-bottleneck machines"
+          },
+          {
+            "id": "C12",
+            "type": "monotone",
+            "feature": "p",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "SPT-like tie-break: among jobs with similar remaining work, prefer the shorter current op to free the bottleneck machine sooner"
+          }
+        ]
+      }
+    },
+    {
+      "ce_iter": 31,
+      "status": "accepted",
+      "train_gap": 0.09993875651808555,
+      "val_gap": 0.09446380682141377,
+      "val_makespan": 801.9666666666667,
+      "delta_vs_incumbent": -0.0006565904106848597,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated. Across all three missing_rule clusters (cl_1 30.8%, cl_2 12.4%, cl_3 11.4% = 54.6% of total regret), the dominant unit u_work is the top contributor to the WRONG choice, and cl_3 explicitly reports the chosen job has higher work_left than the optimal. This indicates E_work's work_left weight (1.0) is over-dominant relative to its complementary signals (ops_left 0.5, next_load 0.3, idle 0.5, p 0.2), which the counterexamples show push toward the optimal job but too weakly. Rebalancing work_left down to 0.75 lets those complementary signals carry more weight without changing any unit, gate, or other expert.",
+      "reasoning": "Single focused rebalance: reduce E_work's u_work coefficient from 1.0 to 0.75. This is the untried 'rebalance the dominant expert' direction, directly targeting the fact that u_work is the top wrong-way contributor in all three missing_rule clusters (54.6% of total regret). No units, other experts, gates, or claims are changed; C1 (work_left increasing in E_work) remains valid because the coefficient stays positive.",
+      "target": [],
+      "warnings": [
+        "Dead expert 'E_wait': never selected over the valid context domain."
+      ],
+      "diff_vs_incumbent": [],
+      "policy_summary": {
+        "type": "named_gated_moe",
+        "version": 1,
+        "strategy": "MWKR-dominant expert (with idle penalty and a mild SPT-like current-op tie-break) for essentially all decisions, wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck expert with next-op look-ahead for non-bottleneck machines.",
+        "routing": "hard",
+        "temperature": 1.0,
+        "units": [
+          {
+            "name": "u_work",
+            "kind": "relu",
+            "w": {
+              "work_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "work_left": 1
+            },
+            "why": "MWKR signal"
+          },
+          {
+            "name": "u_ops",
+            "kind": "relu",
+            "w": {
+              "ops_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "ops_left": 1
+            },
+            "why": "MOPNR signal"
+          },
+          {
+            "name": "u_wait",
+            "kind": "relu",
+            "w": {
+              "wait": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "wait": 1
+            },
+            "why": "waited jobs"
+          },
+          {
+            "name": "u_nextload",
+            "kind": "relu",
+            "w": {
+              "next_load": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_load": 1
+            },
+            "why": "downstream machine load"
+          },
+          {
+            "name": "u_idle_neg",
+            "kind": "linear",
+            "w": {
+              "idle": -1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "idle": -1
+            },
+            "why": "penalize machine idle"
+          },
+          {
+            "name": "u_nextpt",
+            "kind": "relu",
+            "w": {
+              "next_pt": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_pt": 1
+            },
+            "why": "downstream operation duration look-ahead"
+          },
+          {
+            "name": "u_p",
+            "kind": "relu",
+            "w": {
+              "p": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "p": 1
+            },
+            "why": "current-op processing time (SPT-like tie-break)"
+          }
+        ],
+        "experts": [
+          {
+            "name": "E_work",
+            "a": {
+              "u_work": 0.75,
+              "u_ops": 0.5,
+              "u_nextload": 0.3,
+              "u_idle_neg": 0.5,
+              "u_p": -0.2
+            },
+            "signs": {
+              "u_work": 1,
+              "u_ops": 1,
+              "u_nextload": 1,
+              "u_idle_neg": 1,
+              "u_p": -1
+            },
+            "why": "MWKR-dominant with idle penalty and a mild SPT-like current-op tie-break; work_left rebalanced down to 0.75 so complementary signals (ops_left, next_load, idle, p) carry more relative weight"
+          },
+          {
+            "name": "E_wait",
+            "a": {
+              "u_wait": 1.0,
+              "u_work": 0.5,
+              "u_idle_neg": 0.5
+            },
+            "signs": {
+              "u_wait": 1,
+              "u_work": 1,
+              "u_idle_neg": 1
+            },
+            "why": "wait-based FIFO with idle penalty"
+          },
+          {
+            "name": "E_nextload",
+            "a": {
+              "u_nextload": 1.0,
+              "u_work": 0.5,
+              "u_nextpt": 0.4,
+              "u_idle_neg": 0.5,
+              "u_ops": 0.3
+            },
+            "signs": {
+              "u_nextload": 1,
+              "u_work": 1,
+              "u_nextpt": 1,
+              "u_idle_neg": 1,
+              "u_ops": 1
+            },
+            "why": "downstream-bottleneck look-ahead extended with next-op duration, idle penalty, and MOPNR signal"
+          }
+        ],
+        "gate": {
+          "E_work": {
+            "w": {
+              "progress": -1.0
+            },
+            "b": 1.6,
+            "signs": {
+              "progress": -1
+            },
+            "why": "active early/mid; intercept widened to route most decisions to the best-performing expert"
+          },
+          "E_wait": {
+            "w": {
+              "load_ratio": 1.0
+            },
+            "b": -0.4,
+            "signs": {
+              "load_ratio": 1
+            },
+            "why": "active when m* is the bottleneck"
+          },
+          "E_nextload": {
+            "w": {
+              "load_ratio": -1.0
+            },
+            "b": 0.8,
+            "signs": {
+              "load_ratio": -1
+            },
+            "why": "active when m* is not the bottleneck"
+          }
+        },
+        "claims": [
+          {
+            "id": "C1",
+            "type": "monotone",
+            "feature": "work_left",
+            "direction": "increasing",
+            "scope": "E_work",
+            "why": "MWKR: more work left -> higher score"
+          },
+          {
+            "id": "C5",
+            "type": "monotone",
+            "feature": "next_load",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs whose next machine is loaded are prioritized"
+          },
+          {
+            "id": "C7",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_wait",
+            "why": "higher idle time lowers score to avoid machine idle"
+          },
+          {
+            "id": "C8",
+            "type": "monotone",
+            "feature": "next_pt",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs with a longer next operation are prioritized to keep downstream machines busy"
+          },
+          {
+            "id": "C9",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_nextload",
+            "why": "non-bottleneck expert also avoids dispatching jobs that would leave the machine idle"
+          },
+          {
+            "id": "C10",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "dominant expert also penalizes jobs that would leave the machine idle"
+          },
+          {
+            "id": "C11",
+            "type": "monotone",
+            "feature": "ops_left",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "MOPNR: jobs with more remaining operations are prioritized on non-bottleneck machines"
+          },
+          {
+            "id": "C12",
+            "type": "monotone",
+            "feature": "p",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "SPT-like tie-break: among jobs with similar remaining work, prefer the shorter current op to free the bottleneck machine sooner"
+          }
+        ]
+      }
+    },
+    {
+      "ce_iter": 32,
+      "status": "accepted",
+      "train_gap": 0.10058676977316335,
+      "val_gap": 0.09197633382074505,
+      "val_makespan": 800.0666666666667,
+      "delta_vs_incumbent": -0.002487473000668719,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated, so the only path is to improve E_work itself. The accepted CE31 rebalance (work_left 1.0->0.75) confirmed that u_work is over-dominant relative to its complementary signals (ops_left, next_load, idle, p), which the counterexamples showed push toward the optimal job but too weakly. Continuing this proven direction by reducing work_left further to 0.6 lets the complementary signals carry more relative weight, without changing any unit, gate, or other expert.",
+      "reasoning": "Single focused rebalance: reduce E_work's u_work coefficient from 0.75 to 0.6. This is the direct continuation of the accepted CE31 edit, which showed u_work is the top wrong-way contributor across the missing_rule clusters. No units, other experts, gates, or claims are changed; C1 (work_left increasing in E_work) remains valid because the coefficient stays positive.",
+      "target": [],
+      "warnings": [
+        "Dead expert 'E_wait': never selected over the valid context domain."
+      ],
+      "diff_vs_incumbent": [],
+      "policy_summary": {
+        "type": "named_gated_moe",
+        "version": 1,
+        "strategy": "MWKR-dominant expert (with idle penalty and a mild SPT-like current-op tie-break) for essentially all decisions, wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck expert with next-op look-ahead for non-bottleneck machines.",
+        "routing": "hard",
+        "temperature": 1.0,
+        "units": [
+          {
+            "name": "u_work",
+            "kind": "relu",
+            "w": {
+              "work_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "work_left": 1
+            },
+            "why": "MWKR signal"
+          },
+          {
+            "name": "u_ops",
+            "kind": "relu",
+            "w": {
+              "ops_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "ops_left": 1
+            },
+            "why": "MOPNR signal"
+          },
+          {
+            "name": "u_wait",
+            "kind": "relu",
+            "w": {
+              "wait": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "wait": 1
+            },
+            "why": "waited jobs"
+          },
+          {
+            "name": "u_nextload",
+            "kind": "relu",
+            "w": {
+              "next_load": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_load": 1
+            },
+            "why": "downstream machine load"
+          },
+          {
+            "name": "u_idle_neg",
+            "kind": "linear",
+            "w": {
+              "idle": -1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "idle": -1
+            },
+            "why": "penalize machine idle"
+          },
+          {
+            "name": "u_nextpt",
+            "kind": "relu",
+            "w": {
+              "next_pt": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_pt": 1
+            },
+            "why": "downstream operation duration look-ahead"
+          },
+          {
+            "name": "u_p",
+            "kind": "relu",
+            "w": {
+              "p": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "p": 1
+            },
+            "why": "current-op processing time (SPT-like tie-break)"
+          }
+        ],
+        "experts": [
+          {
+            "name": "E_work",
+            "a": {
+              "u_work": 0.6,
+              "u_ops": 0.5,
+              "u_nextload": 0.3,
+              "u_idle_neg": 0.5,
+              "u_p": -0.2
+            },
+            "signs": {
+              "u_work": 1,
+              "u_ops": 1,
+              "u_nextload": 1,
+              "u_idle_neg": 1,
+              "u_p": -1
+            },
+            "why": "MWKR-dominant with idle penalty and a mild SPT-like current-op tie-break; work_left rebalanced down to 0.6 so complementary signals (ops_left, next_load, idle, p) carry more relative weight"
+          },
+          {
+            "name": "E_wait",
+            "a": {
+              "u_wait": 1.0,
+              "u_work": 0.5,
+              "u_idle_neg": 0.5
+            },
+            "signs": {
+              "u_wait": 1,
+              "u_work": 1,
+              "u_idle_neg": 1
+            },
+            "why": "wait-based FIFO with idle penalty"
+          },
+          {
+            "name": "E_nextload",
+            "a": {
+              "u_nextload": 1.0,
+              "u_work": 0.5,
+              "u_nextpt": 0.4,
+              "u_idle_neg": 0.5,
+              "u_ops": 0.3
+            },
+            "signs": {
+              "u_nextload": 1,
+              "u_work": 1,
+              "u_nextpt": 1,
+              "u_idle_neg": 1,
+              "u_ops": 1
+            },
+            "why": "downstream-bottleneck look-ahead extended with next-op duration, idle penalty, and MOPNR signal"
+          }
+        ],
+        "gate": {
+          "E_work": {
+            "w": {
+              "progress": -1.0
+            },
+            "b": 1.6,
+            "signs": {
+              "progress": -1
+            },
+            "why": "active early/mid; intercept widened to route most decisions to the best-performing expert"
+          },
+          "E_wait": {
+            "w": {
+              "load_ratio": 1.0
+            },
+            "b": -0.4,
+            "signs": {
+              "load_ratio": 1
+            },
+            "why": "active when m* is the bottleneck"
+          },
+          "E_nextload": {
+            "w": {
+              "load_ratio": -1.0
+            },
+            "b": 0.8,
+            "signs": {
+              "load_ratio": -1
+            },
+            "why": "active when m* is not the bottleneck"
+          }
+        },
+        "claims": [
+          {
+            "id": "C1",
+            "type": "monotone",
+            "feature": "work_left",
+            "direction": "increasing",
+            "scope": "E_work",
+            "why": "MWKR: more work left -> higher score"
+          },
+          {
+            "id": "C5",
+            "type": "monotone",
+            "feature": "next_load",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs whose next machine is loaded are prioritized"
+          },
+          {
+            "id": "C7",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_wait",
+            "why": "higher idle time lowers score to avoid machine idle"
+          },
+          {
+            "id": "C8",
+            "type": "monotone",
+            "feature": "next_pt",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs with a longer next operation are prioritized to keep downstream machines busy"
+          },
+          {
+            "id": "C9",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_nextload",
+            "why": "non-bottleneck expert also avoids dispatching jobs that would leave the machine idle"
+          },
+          {
+            "id": "C10",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "dominant expert also penalizes jobs that would leave the machine idle"
+          },
+          {
+            "id": "C11",
+            "type": "monotone",
+            "feature": "ops_left",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "MOPNR: jobs with more remaining operations are prioritized on non-bottleneck machines"
+          },
+          {
+            "id": "C12",
+            "type": "monotone",
+            "feature": "p",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "SPT-like tie-break: among jobs with similar remaining work, prefer the shorter current op to free the bottleneck machine sooner"
+          }
+        ]
+      }
+    },
+    {
+      "ce_iter": 33,
+      "status": "accepted",
+      "train_gap": 0.09946458692531823,
+      "val_gap": 0.08663313966766673,
+      "val_makespan": 795.7,
+      "delta_vs_incumbent": -0.005343194153078323,
+      "hypothesis": "E_work routes ~100% of decisions and the gate-widening lever is saturated. The accepted CE31 (work_left 1.0->0.75) and CE32 (0.75->0.6) rebalances both improved validation gap, with the second giving the larger gain (-0.0025), confirming that u_work is over-dominant relative to its complementary signals (ops_left, next_load, idle, p) which the counterexamples showed push toward the optimal job but too weakly. Continuing this proven direction by reducing work_left further to 0.45 lets the complementary signals carry more relative weight, without changing any unit, gate, or other expert.",
+      "reasoning": "Single focused rebalance: reduce E_work's u_work coefficient from 0.6 to 0.45. This is the direct continuation of the accepted CE31/CE32 edits, which showed u_work is the top wrong-way contributor across the missing_rule clusters. No units, other experts, gates, or claims are changed; C1 (work_left increasing in E_work) remains valid because the coefficient stays positive.",
+      "target": [],
+      "warnings": [
+        "Dead expert 'E_wait': never selected over the valid context domain."
+      ],
+      "diff_vs_incumbent": [],
+      "policy_summary": {
+        "type": "named_gated_moe",
+        "version": 1,
+        "strategy": "MWKR-dominant expert (with idle penalty and a mild SPT-like current-op tie-break) for essentially all decisions, wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck expert with next-op look-ahead for non-bottleneck machines.",
+        "routing": "hard",
+        "temperature": 1.0,
+        "units": [
+          {
+            "name": "u_work",
+            "kind": "relu",
+            "w": {
+              "work_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "work_left": 1
+            },
+            "why": "MWKR signal"
+          },
+          {
+            "name": "u_ops",
+            "kind": "relu",
+            "w": {
+              "ops_left": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "ops_left": 1
+            },
+            "why": "MOPNR signal"
+          },
+          {
+            "name": "u_wait",
+            "kind": "relu",
+            "w": {
+              "wait": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "wait": 1
+            },
+            "why": "waited jobs"
+          },
+          {
+            "name": "u_nextload",
+            "kind": "relu",
+            "w": {
+              "next_load": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_load": 1
+            },
+            "why": "downstream machine load"
+          },
+          {
+            "name": "u_idle_neg",
+            "kind": "linear",
+            "w": {
+              "idle": -1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "idle": -1
+            },
+            "why": "penalize machine idle"
+          },
+          {
+            "name": "u_nextpt",
+            "kind": "relu",
+            "w": {
+              "next_pt": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "next_pt": 1
+            },
+            "why": "downstream operation duration look-ahead"
+          },
+          {
+            "name": "u_p",
+            "kind": "relu",
+            "w": {
+              "p": 1.0
+            },
+            "b": 0.0,
+            "signs": {
+              "p": 1
+            },
+            "why": "current-op processing time (SPT-like tie-break)"
+          }
+        ],
+        "experts": [
+          {
+            "name": "E_work",
+            "a": {
+              "u_work": 0.45,
+              "u_ops": 0.5,
+              "u_nextload": 0.3,
+              "u_idle_neg": 0.5,
+              "u_p": -0.2
+            },
+            "signs": {
+              "u_work": 1,
+              "u_ops": 1,
+              "u_nextload": 1,
+              "u_idle_neg": 1,
+              "u_p": -1
+            },
+            "why": "MWKR-dominant with idle penalty and a mild SPT-like current-op tie-break; work_left rebalanced down to 0.45 so complementary signals (ops_left, next_load, idle, p) carry more relative weight"
+          },
+          {
+            "name": "E_wait",
+            "a": {
+              "u_wait": 1.0,
+              "u_work": 0.5,
+              "u_idle_neg": 0.5
+            },
+            "signs": {
+              "u_wait": 1,
+              "u_work": 1,
+              "u_idle_neg": 1
+            },
+            "why": "wait-based FIFO with idle penalty"
+          },
+          {
+            "name": "E_nextload",
+            "a": {
+              "u_nextload": 1.0,
+              "u_work": 0.5,
+              "u_nextpt": 0.4,
+              "u_idle_neg": 0.5,
+              "u_ops": 0.3
+            },
+            "signs": {
+              "u_nextload": 1,
+              "u_work": 1,
+              "u_nextpt": 1,
+              "u_idle_neg": 1,
+              "u_ops": 1
+            },
+            "why": "downstream-bottleneck look-ahead extended with next-op duration, idle penalty, and MOPNR signal"
+          }
+        ],
+        "gate": {
+          "E_work": {
+            "w": {
+              "progress": -1.0
+            },
+            "b": 1.6,
+            "signs": {
+              "progress": -1
+            },
+            "why": "active early/mid; intercept widened to route most decisions to the best-performing expert"
+          },
+          "E_wait": {
+            "w": {
+              "load_ratio": 1.0
+            },
+            "b": -0.4,
+            "signs": {
+              "load_ratio": 1
+            },
+            "why": "active when m* is the bottleneck"
+          },
+          "E_nextload": {
+            "w": {
+              "load_ratio": -1.0
+            },
+            "b": 0.8,
+            "signs": {
+              "load_ratio": -1
+            },
+            "why": "active when m* is not the bottleneck"
+          }
+        },
+        "claims": [
+          {
+            "id": "C1",
+            "type": "monotone",
+            "feature": "work_left",
+            "direction": "increasing",
+            "scope": "E_work",
+            "why": "MWKR: more work left -> higher score"
+          },
+          {
+            "id": "C5",
+            "type": "monotone",
+            "feature": "next_load",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs whose next machine is loaded are prioritized"
+          },
+          {
+            "id": "C7",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_wait",
+            "why": "higher idle time lowers score to avoid machine idle"
+          },
+          {
+            "id": "C8",
+            "type": "monotone",
+            "feature": "next_pt",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "jobs with a longer next operation are prioritized to keep downstream machines busy"
+          },
+          {
+            "id": "C9",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_nextload",
+            "why": "non-bottleneck expert also avoids dispatching jobs that would leave the machine idle"
+          },
+          {
+            "id": "C10",
+            "type": "monotone",
+            "feature": "idle",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "dominant expert also penalizes jobs that would leave the machine idle"
+          },
+          {
+            "id": "C11",
+            "type": "monotone",
+            "feature": "ops_left",
+            "direction": "increasing",
+            "scope": "E_nextload",
+            "why": "MOPNR: jobs with more remaining operations are prioritized on non-bottleneck machines"
+          },
+          {
+            "id": "C12",
+            "type": "monotone",
+            "feature": "p",
+            "direction": "decreasing",
+            "scope": "E_work",
+            "why": "SPT-like tie-break: among jobs with similar remaining work, prefer the shorter current op to free the bottleneck machine sooner"
+          }
+        ]
+      }
+    }
+  ],
+  "history": [
+    {
+      "ce_iter": 1,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "init",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 1,
+      "train_mean_makespan": 913.4166666666666,
+      "train_mean_makespan_diff": 175.20833333333326,
+      "train_mean_gap": 0.226648732181669,
+      "val_mean_makespan": 885.65,
+      "val_mean_makespan_diff": 155.11666666666667,
+      "val_mean_gap": 0.2124049565139013,
+      "best_val_gap": 0.2124049565139013,
+      "delta_vs_incumbent": null,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 1,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 2,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 906.3333333333334,
+      "train_mean_makespan_diff": 168.125,
+      "train_mean_gap": 0.21690540862437083,
+      "val_mean_makespan": 895.35,
+      "val_mean_makespan_diff": 164.81666666666672,
+      "val_mean_gap": 0.2240393053210256,
+      "best_val_gap": 0.2124049565139013,
+      "delta_vs_incumbent": 0.0116343488071243,
+      "stall_counter": 1,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 1,
+      "rejected_history_len": 1
+    },
+    {
+      "ce_iter": 3,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 911.5416666666666,
+      "train_mean_makespan_diff": 173.33333333333326,
+      "train_mean_gap": 0.22562439336475168,
+      "val_mean_makespan": 891.9333333333333,
+      "val_mean_makespan_diff": 161.39999999999998,
+      "val_mean_gap": 0.21454069400761477,
+      "best_val_gap": 0.2124049565139013,
+      "delta_vs_incumbent": 0.0021357374937134854,
+      "stall_counter": 2,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 1,
+      "rejected_history_len": 2
+    },
+    {
+      "ce_iter": 4,
+      "verified": true,
+      "ver_attempts": 2,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 2,
+      "train_mean_makespan": 892.4583333333334,
+      "train_mean_makespan_diff": 154.25,
+      "train_mean_gap": 0.20107247128486563,
+      "val_mean_makespan": 869.75,
+      "val_mean_makespan_diff": 139.2166666666667,
+      "val_mean_gap": 0.18316154222683467,
+      "best_val_gap": 0.18316154222683467,
+      "delta_vs_incumbent": -0.029243414287066616,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 2,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 5,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 3,
+      "train_mean_makespan": 881.5625,
+      "train_mean_makespan_diff": 143.35416666666663,
+      "train_mean_gap": 0.18674301032614726,
+      "val_mean_makespan": 867.45,
+      "val_mean_makespan_diff": 136.91666666666674,
+      "val_mean_gap": 0.17966851454302982,
+      "best_val_gap": 0.17966851454302982,
+      "delta_vs_incumbent": -0.0034930276838048557,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 3,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 6,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 887.8958333333334,
+      "train_mean_makespan_diff": 149.6875,
+      "train_mean_gap": 0.19435809517879596,
+      "val_mean_makespan": 870.3166666666667,
+      "val_mean_makespan_diff": 139.78333333333342,
+      "val_mean_gap": 0.18303373622137376,
+      "best_val_gap": 0.17966851454302982,
+      "delta_vs_incumbent": 0.003365221678343938,
+      "stall_counter": 1,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 3,
+      "rejected_history_len": 1
+    },
+    {
+      "ce_iter": 7,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 876.2916666666666,
+      "train_mean_makespan_diff": 138.08333333333326,
+      "train_mean_gap": 0.1777257970792466,
+      "val_mean_makespan": 869.6666666666666,
+      "val_mean_makespan_diff": 139.13333333333333,
+      "val_mean_gap": 0.18158764973550717,
+      "best_val_gap": 0.17966851454302982,
+      "delta_vs_incumbent": 0.0019191351924773559,
+      "stall_counter": 2,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 3,
+      "rejected_history_len": 2
+    },
+    {
+      "ce_iter": 8,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 4,
+      "train_mean_makespan": 885.2083333333334,
+      "train_mean_makespan_diff": 147.0,
+      "train_mean_gap": 0.19122036400245324,
+      "val_mean_makespan": 866.4833333333333,
+      "val_mean_makespan_diff": 135.95000000000005,
+      "val_mean_gap": 0.17688607707564116,
+      "best_val_gap": 0.17688607707564116,
+      "delta_vs_incumbent": -0.0027824374673886543,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 4,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 9,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 884.1458333333334,
+      "train_mean_makespan_diff": 145.9375,
+      "train_mean_gap": 0.18789889061281154,
+      "val_mean_makespan": 867.6833333333333,
+      "val_mean_makespan_diff": 137.14999999999998,
+      "val_mean_gap": 0.18020184711923637,
+      "best_val_gap": 0.17688607707564116,
+      "delta_vs_incumbent": 0.0033157700435952064,
+      "stall_counter": 1,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 4,
+      "rejected_history_len": 1
+    },
+    {
+      "ce_iter": 10,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 5,
+      "train_mean_makespan": 886.7083333333334,
+      "train_mean_makespan_diff": 148.5,
+      "train_mean_gap": 0.19269816282066243,
+      "val_mean_makespan": 865.8833333333333,
+      "val_mean_makespan_diff": 135.35000000000002,
+      "val_mean_gap": 0.1762916147357755,
+      "best_val_gap": 0.1762916147357755,
+      "delta_vs_incumbent": -0.0005944623398656534,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 11,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 6,
+      "train_mean_makespan": 882.3333333333334,
+      "train_mean_makespan_diff": 144.125,
+      "train_mean_gap": 0.18298726423570622,
+      "val_mean_makespan": 856.7833333333333,
+      "val_mean_makespan_diff": 126.25,
+      "val_mean_gap": 0.16608135905071958,
+      "best_val_gap": 0.16608135905071958,
+      "delta_vs_incumbent": -0.01021025568505593,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 12,
+      "verified": true,
+      "ver_attempts": 2,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 7,
+      "train_mean_makespan": 872.7291666666666,
+      "train_mean_makespan_diff": 134.52083333333326,
+      "train_mean_gap": 0.17338648315854854,
+      "val_mean_makespan": 852.7833333333333,
+      "val_mean_makespan_diff": 122.25,
+      "val_mean_gap": 0.16221657392856725,
+      "best_val_gap": 0.16221657392856725,
+      "delta_vs_incumbent": -0.0038647851221523255,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 13,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 879.1041666666666,
+      "train_mean_makespan_diff": 140.89583333333326,
+      "train_mean_gap": 0.1856078132083874,
+      "val_mean_makespan": 867.6833333333333,
+      "val_mean_makespan_diff": 137.14999999999998,
+      "val_mean_gap": 0.18239580651037557,
+      "best_val_gap": 0.16221657392856725,
+      "delta_vs_incumbent": 0.020179232581808315,
+      "stall_counter": 1,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 1
+    },
+    {
+      "ce_iter": 14,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 871.1666666666666,
+      "train_mean_makespan_diff": 132.95833333333326,
+      "train_mean_gap": 0.16940969594926825,
+      "val_mean_makespan": 857.0666666666667,
+      "val_mean_makespan_diff": 126.53333333333342,
+      "val_mean_gap": 0.1670869337378283,
+      "best_val_gap": 0.16221657392856725,
+      "delta_vs_incumbent": 0.004870359809261038,
+      "stall_counter": 2,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 2
+    },
+    {
+      "ce_iter": 15,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 8,
+      "train_mean_makespan": 875.9791666666666,
+      "train_mean_makespan_diff": 137.77083333333326,
+      "train_mean_gap": 0.17820598467951118,
+      "val_mean_makespan": 844.9833333333333,
+      "val_mean_makespan_diff": 114.45000000000005,
+      "val_mean_gap": 0.15218871606162607,
+      "best_val_gap": 0.15218871606162607,
+      "delta_vs_incumbent": -0.010027857866941187,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 16,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 9,
+      "train_mean_makespan": 871.1041666666666,
+      "train_mean_makespan_diff": 132.89583333333326,
+      "train_mean_gap": 0.17061490711853391,
+      "val_mean_makespan": 841.2333333333333,
+      "val_mean_makespan_diff": 110.70000000000005,
+      "val_mean_gap": 0.1474968394675282,
+      "best_val_gap": 0.1474968394675282,
+      "delta_vs_incumbent": -0.004691876594097866,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 17,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 10,
+      "train_mean_makespan": 867.5833333333334,
+      "train_mean_makespan_diff": 129.375,
+      "train_mean_gap": 0.16607952461617617,
+      "val_mean_makespan": 834.2333333333333,
+      "val_mean_makespan_diff": 103.70000000000005,
+      "val_mean_gap": 0.13918620532471274,
+      "best_val_gap": 0.13918620532471274,
+      "delta_vs_incumbent": -0.008310634142815465,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 18,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 11,
+      "train_mean_makespan": 823.7083333333334,
+      "train_mean_makespan_diff": 85.5,
+      "train_mean_gap": 0.11172668160758507,
+      "val_mean_makespan": 802.3,
+      "val_mean_makespan_diff": 71.76666666666665,
+      "val_mean_gap": 0.09512039723209863,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": -0.04406580809261411,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 19,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 840.125,
+      "train_mean_makespan_diff": 101.91666666666663,
+      "train_mean_gap": 0.13238870615563045,
+      "val_mean_makespan": 828.1666666666666,
+      "val_mean_makespan_diff": 97.63333333333333,
+      "val_mean_gap": 0.13037267267183733,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.0352522754397387,
+      "stall_counter": 1,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 1
+    },
+    {
+      "ce_iter": 20,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 823.7083333333334,
+      "train_mean_makespan_diff": 85.5,
+      "train_mean_gap": 0.11308858623737582,
+      "val_mean_makespan": 807.7166666666667,
+      "val_mean_makespan_diff": 77.1833333333334,
+      "val_mean_gap": 0.10200920978600658,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.006888812553907955,
+      "stall_counter": 2,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 2
+    },
+    {
+      "ce_iter": 21,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 824.6041666666666,
+      "train_mean_makespan_diff": 86.39583333333326,
+      "train_mean_gap": 0.1115857412976576,
+      "val_mean_makespan": 803.65,
+      "val_mean_makespan_diff": 73.11666666666667,
+      "val_mean_gap": 0.09766202544932417,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.002541628217225547,
+      "stall_counter": 3,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 3
+    },
+    {
+      "ce_iter": 22,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": true,
+      "hint_refreshed": false,
+      "cex_summary_words": 275,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 851.1666666666666,
+      "train_mean_makespan_diff": 112.95833333333326,
+      "train_mean_gap": 0.1465238246759124,
+      "val_mean_makespan": 821.7833333333333,
+      "val_mean_makespan_diff": 91.25,
+      "val_mean_gap": 0.11713444826021845,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.02201405102811982,
+      "stall_counter": 4,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 4
+    },
+    {
+      "ce_iter": 23,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 275,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 848.8333333333334,
+      "train_mean_makespan_diff": 110.625,
+      "train_mean_gap": 0.142741866941709,
+      "val_mean_makespan": 827.15,
+      "val_mean_makespan_diff": 96.61666666666667,
+      "val_mean_gap": 0.1264882456456214,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.03136784841352276,
+      "stall_counter": 5,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 5
+    },
+    {
+      "ce_iter": 24,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 279,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 820.5416666666666,
+      "train_mean_makespan_diff": 82.33333333333326,
+      "train_mean_gap": 0.10513742460768238,
+      "val_mean_makespan": 806.7,
+      "val_mean_makespan_diff": 76.16666666666674,
+      "val_mean_gap": 0.10238222691737493,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.007261829685276305,
+      "stall_counter": 6,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 6
+    },
+    {
+      "ce_iter": 25,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 279,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 829.1458333333334,
+      "train_mean_makespan_diff": 90.9375,
+      "train_mean_gap": 0.11936763054681981,
+      "val_mean_makespan": 805.75,
+      "val_mean_makespan_diff": 75.2166666666667,
+      "val_mean_gap": 0.10023710966115965,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.005116712429061018,
+      "stall_counter": 7,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 7
+    },
+    {
+      "ce_iter": 26,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 367,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 849.1041666666666,
+      "train_mean_makespan_diff": 110.89583333333326,
+      "train_mean_gap": 0.14494894647724205,
+      "val_mean_makespan": 847.7,
+      "val_mean_makespan_diff": 117.16666666666674,
+      "val_mean_gap": 0.1562594811790311,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.061139083946932474,
+      "stall_counter": 8,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 8
+    },
+    {
+      "ce_iter": 27,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 367,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 822.3125,
+      "train_mean_makespan_diff": 84.10416666666663,
+      "train_mean_gap": 0.11137270004957618,
+      "val_mean_makespan": 804.1,
+      "val_mean_makespan_diff": 73.56666666666672,
+      "val_mean_gap": 0.097487823595611,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.002367426363512379,
+      "stall_counter": 9,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 9
+    },
+    {
+      "ce_iter": 28,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 255,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 826.3333333333334,
+      "train_mean_makespan_diff": 88.125,
+      "train_mean_gap": 0.11525320911803022,
+      "val_mean_makespan": 805.0,
+      "val_mean_makespan_diff": 74.4666666666667,
+      "val_mean_gap": 0.09863639140980401,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.0035159941777053866,
+      "stall_counter": 10,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 10
+    },
+    {
+      "ce_iter": 29,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 255,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 816.6666666666666,
+      "train_mean_makespan_diff": 78.45833333333326,
+      "train_mean_gap": 0.10007318858856751,
+      "val_mean_makespan": 805.95,
+      "val_mean_makespan_diff": 75.41666666666674,
+      "val_mean_gap": 0.09889270706112356,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.0037723098290249335,
+      "stall_counter": 11,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 11
+    },
+    {
+      "ce_iter": 30,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 167,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 864.2708333333334,
+      "train_mean_makespan_diff": 126.0625,
+      "train_mean_gap": 0.16249059015506814,
+      "val_mean_makespan": 833.6333333333333,
+      "val_mean_makespan_diff": 103.10000000000002,
+      "val_mean_gap": 0.13231063470851886,
+      "best_val_gap": 0.09512039723209863,
+      "delta_vs_incumbent": 0.03719023747642024,
+      "stall_counter": 12,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 12
+    },
+    {
+      "ce_iter": 31,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 12,
+      "train_mean_makespan": 815.0625,
+      "train_mean_makespan_diff": 76.85416666666663,
+      "train_mean_gap": 0.09993875651808555,
+      "val_mean_makespan": 801.9666666666667,
+      "val_mean_makespan_diff": 71.4333333333334,
+      "val_mean_gap": 0.09446380682141377,
+      "best_val_gap": 0.09446380682141377,
+      "delta_vs_incumbent": -0.0006565904106848597,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 32,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 13,
+      "train_mean_makespan": 816.25,
+      "train_mean_makespan_diff": 78.04166666666663,
+      "train_mean_gap": 0.10058676977316335,
+      "val_mean_makespan": 800.0666666666667,
+      "val_mean_makespan_diff": 69.53333333333342,
+      "val_mean_gap": 0.09197633382074505,
+      "best_val_gap": 0.09197633382074505,
+      "delta_vs_incumbent": -0.002487473000668719,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 33,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "accepted",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": 14,
+      "train_mean_makespan": 814.1458333333334,
+      "train_mean_makespan_diff": 75.9375,
+      "train_mean_gap": 0.09946458692531823,
+      "val_mean_makespan": 795.7,
+      "val_mean_makespan_diff": 65.16666666666674,
+      "val_mean_gap": 0.08663313966766673,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": -0.005343194153078323,
+      "stall_counter": 0,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 0
+    },
+    {
+      "ce_iter": 34,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 816.5833333333334,
+      "train_mean_makespan_diff": 78.375,
+      "train_mean_gap": 0.10026876996939331,
+      "val_mean_makespan": 801.5,
+      "val_mean_makespan_diff": 70.9666666666667,
+      "val_mean_gap": 0.09415403066710783,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.007520890999441102,
+      "stall_counter": 1,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 1
+    },
+    {
+      "ce_iter": 35,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 843.7291666666666,
+      "train_mean_makespan_diff": 105.52083333333326,
+      "train_mean_gap": 0.1358659100226351,
+      "val_mean_makespan": 837.9666666666667,
+      "val_mean_makespan_diff": 107.4333333333334,
+      "val_mean_gap": 0.14146145933196183,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.054828319664295105,
+      "stall_counter": 2,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 2
+    },
+    {
+      "ce_iter": 36,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "minimal",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 0,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 827.5208333333334,
+      "train_mean_makespan_diff": 89.3125,
+      "train_mean_gap": 0.11380898604803112,
+      "val_mean_makespan": 836.4166666666666,
+      "val_mean_makespan_diff": 105.88333333333333,
+      "val_mean_gap": 0.13894754796214034,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.05231440829447362,
+      "stall_counter": 3,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 3
+    },
+    {
+      "ce_iter": 37,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": true,
+      "hint_refreshed": false,
+      "cex_summary_words": 253,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 834.5416666666666,
+      "train_mean_makespan_diff": 96.33333333333326,
+      "train_mean_gap": 0.12324636231665675,
+      "val_mean_makespan": 829.8333333333334,
+      "val_mean_makespan_diff": 99.30000000000007,
+      "val_mean_gap": 0.13041609775175994,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.043782958084093215,
+      "stall_counter": 4,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 4
+    },
+    {
+      "ce_iter": 38,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 253,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 855.0,
+      "train_mean_makespan_diff": 116.79166666666663,
+      "train_mean_gap": 0.15185406110158728,
+      "val_mean_makespan": 852.75,
+      "val_mean_makespan_diff": 122.2166666666667,
+      "val_mean_gap": 0.15925328160206792,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.0726201419344012,
+      "stall_counter": 5,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 5
+    },
+    {
+      "ce_iter": 39,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 208,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 814.3333333333334,
+      "train_mean_makespan_diff": 76.125,
+      "train_mean_gap": 0.09838337297007084,
+      "val_mean_makespan": 797.9,
+      "val_mean_makespan_diff": 67.36666666666667,
+      "val_mean_gap": 0.08865606935931179,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.0020229296916450673,
+      "stall_counter": 6,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 6
+    },
+    {
+      "ce_iter": 40,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 208,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 837.1666666666666,
+      "train_mean_makespan_diff": 98.95833333333326,
+      "train_mean_gap": 0.12627566881929805,
+      "val_mean_makespan": 842.7166666666667,
+      "val_mean_makespan_diff": 112.1833333333334,
+      "val_mean_gap": 0.14869542022237853,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.0620622805547118,
+      "stall_counter": 7,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 7
+    },
+    {
+      "ce_iter": 41,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 230,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 824.9375,
+      "train_mean_makespan_diff": 86.72916666666663,
+      "train_mean_gap": 0.10962171512362728,
+      "val_mean_makespan": 831.8,
+      "val_mean_makespan_diff": 101.26666666666665,
+      "val_mean_gap": 0.1329231242502012,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.04628998458253447,
+      "stall_counter": 8,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 8
+    },
+    {
+      "ce_iter": 42,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 230,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 819.6875,
+      "train_mean_makespan_diff": 81.47916666666663,
+      "train_mean_gap": 0.10433337217987297,
+      "val_mean_makespan": 799.6166666666667,
+      "val_mean_makespan_diff": 69.08333333333337,
+      "val_mean_gap": 0.09133531870287168,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.004702179035204951,
+      "stall_counter": 9,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 9
+    },
+    {
+      "ce_iter": 43,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 217,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 836.1666666666666,
+      "train_mean_makespan_diff": 97.95833333333326,
+      "train_mean_gap": 0.12799469245200354,
+      "val_mean_makespan": 831.1666666666666,
+      "val_mean_makespan_diff": 100.63333333333333,
+      "val_mean_gap": 0.13554020841393843,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.04890706874627171,
+      "stall_counter": 10,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 10
+    },
+    {
+      "ce_iter": 44,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 217,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 824.0625,
+      "train_mean_makespan_diff": 85.85416666666663,
+      "train_mean_gap": 0.11033424393504028,
+      "val_mean_makespan": 799.9166666666666,
+      "val_mean_makespan_diff": 69.38333333333333,
+      "val_mean_gap": 0.09261860338841083,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.0059854637207441,
+      "stall_counter": 11,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 11
+    },
+    {
+      "ce_iter": 45,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 276,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 868.0,
+      "train_mean_makespan_diff": 129.79166666666663,
+      "train_mean_gap": 0.16877768672098858,
+      "val_mean_makespan": 850.8833333333333,
+      "val_mean_makespan_diff": 120.35000000000002,
+      "val_mean_gap": 0.15957261901321004,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.07293947934554332,
+      "stall_counter": 12,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 12
+    },
+    {
+      "ce_iter": 46,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 276,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 854.0625,
+      "train_mean_makespan_diff": 115.85416666666663,
+      "train_mean_gap": 0.15397511039648717,
+      "val_mean_makespan": 821.55,
+      "val_mean_makespan_diff": 91.01666666666665,
+      "val_mean_gap": 0.12423123374534947,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.03759809407768275,
+      "stall_counter": 13,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 13
+    },
+    {
+      "ce_iter": 47,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": true,
+      "cex_summary_words": 260,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 837.1666666666666,
+      "train_mean_makespan_diff": 98.95833333333326,
+      "train_mean_gap": 0.12627566881929805,
+      "val_mean_makespan": 842.7166666666667,
+      "val_mean_makespan_diff": 112.1833333333334,
+      "val_mean_gap": 0.14869542022237853,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.0620622805547118,
+      "stall_counter": 14,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 1,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 14
+    },
+    {
+      "ce_iter": 48,
+      "verified": true,
+      "ver_attempts": 1,
+      "status": "rejected",
+      "feedback_stage": "summarized_hint",
+      "cex_provided": false,
+      "hint_refreshed": false,
+      "cex_summary_words": 260,
+      "accepted_policy_idx": null,
+      "train_mean_makespan": 855.0,
+      "train_mean_makespan_diff": 116.79166666666663,
+      "train_mean_gap": 0.15185406110158728,
+      "val_mean_makespan": 852.75,
+      "val_mean_makespan_diff": 122.2166666666667,
+      "val_mean_gap": 0.15925328160206792,
+      "best_val_gap": 0.08663313966766673,
+      "delta_vs_incumbent": 0.0726201419344012,
+      "stall_counter": 15,
+      "num_counterexamples": 0,
+      "num_counterexample_failures": 0,
+      "num_clusters": 0,
+      "num_warnings": 0,
+      "hypothesis_updated": true,
+      "accepted_history_len": 5,
+      "rejected_history_len": 15
+    }
+  ]
+}

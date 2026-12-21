@@ -1,0 +1,217 @@
+{
+  "type": "named_gated_moe",
+  "version": 1,
+  "strategy": "MWKR-dominant expert for early/mid scheduling, wait+idle-penalty expert for bottleneck machines, and a downstream-bottleneck expert with next-op look-ahead and idle penalty for non-bottleneck machines.",
+  "routing": "hard",
+  "temperature": 1.0,
+  "units": [
+    {
+      "name": "u_work",
+      "kind": "relu",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "MWKR signal"
+    },
+    {
+      "name": "u_ops",
+      "kind": "relu",
+      "w": {
+        "ops_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "ops_left": 1
+      },
+      "why": "MOPNR signal"
+    },
+    {
+      "name": "u_wait",
+      "kind": "relu",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "waited jobs"
+    },
+    {
+      "name": "u_nextload",
+      "kind": "relu",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "downstream machine load"
+    },
+    {
+      "name": "u_idle_neg",
+      "kind": "linear",
+      "w": {
+        "idle": -1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "idle": -1
+      },
+      "why": "penalize machine idle"
+    },
+    {
+      "name": "u_nextpt",
+      "kind": "relu",
+      "w": {
+        "next_pt": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_pt": 1
+      },
+      "why": "downstream operation duration look-ahead"
+    }
+  ],
+  "experts": [
+    {
+      "name": "E_work",
+      "a": {
+        "u_work": 1.0,
+        "u_ops": 0.5,
+        "u_nextload": 0.3
+      },
+      "signs": {
+        "u_work": 1,
+        "u_ops": 1,
+        "u_nextload": 1
+      },
+      "why": "MWKR-dominant"
+    },
+    {
+      "name": "E_wait",
+      "a": {
+        "u_wait": 1.0,
+        "u_work": 0.5,
+        "u_idle_neg": 0.5
+      },
+      "signs": {
+        "u_wait": 1,
+        "u_work": 1,
+        "u_idle_neg": 1
+      },
+      "why": "wait-based FIFO with idle penalty"
+    },
+    {
+      "name": "E_nextload",
+      "a": {
+        "u_nextload": 1.0,
+        "u_work": 0.5,
+        "u_nextpt": 0.4,
+        "u_idle_neg": 0.5
+      },
+      "signs": {
+        "u_nextload": 1,
+        "u_work": 1,
+        "u_nextpt": 1,
+        "u_idle_neg": 1
+      },
+      "why": "downstream-bottleneck look-ahead extended with next-op duration and idle penalty"
+    }
+  ],
+  "gate": {
+    "E_work": {
+      "w": {
+        "progress": -1.0
+      },
+      "b": 0.8,
+      "signs": {
+        "progress": -1
+      },
+      "why": "active early/mid"
+    },
+    "E_wait": {
+      "w": {
+        "load_ratio": 1.0
+      },
+      "b": -0.4,
+      "signs": {
+        "load_ratio": 1
+      },
+      "why": "active when m* is the bottleneck"
+    },
+    "E_nextload": {
+      "w": {
+        "load_ratio": -1.0
+      },
+      "b": 0.8,
+      "signs": {
+        "load_ratio": -1
+      },
+      "why": "active when m* is not the bottleneck"
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "E_work",
+      "why": "MWKR: more work left -> higher score"
+    },
+    {
+      "id": "C2",
+      "type": "monotone",
+      "feature": "wait",
+      "direction": "increasing",
+      "scope": "E_wait",
+      "why": "waited jobs prioritized"
+    },
+    {
+      "id": "C5",
+      "type": "monotone",
+      "feature": "next_load",
+      "direction": "increasing",
+      "scope": "E_nextload",
+      "why": "jobs whose next machine is loaded are prioritized"
+    },
+    {
+      "id": "C6",
+      "type": "gate_region",
+      "expert": "E_wait",
+      "when": "load_ratio > 0.9 and conflict_frac < 0.3 and progress > 0.6",
+      "mode": "if",
+      "why": "late bottleneck routes to wait"
+    },
+    {
+      "id": "C7",
+      "type": "monotone",
+      "feature": "idle",
+      "direction": "decreasing",
+      "scope": "E_wait",
+      "why": "higher idle time lowers score to avoid machine idle"
+    },
+    {
+      "id": "C8",
+      "type": "monotone",
+      "feature": "next_pt",
+      "direction": "increasing",
+      "scope": "E_nextload",
+      "why": "jobs with a longer next operation are prioritized to keep downstream machines busy"
+    },
+    {
+      "id": "C9",
+      "type": "monotone",
+      "feature": "idle",
+      "direction": "decreasing",
+      "scope": "E_nextload",
+      "why": "non-bottleneck expert also avoids dispatching jobs that would leave the machine idle"
+    }
+  ]
+}
