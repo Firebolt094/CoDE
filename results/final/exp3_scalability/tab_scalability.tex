@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccccccccccccc}
+\toprule
+Scale & Ops & $N$ & \multicolumn{2}{c}{CEGIS-MoE (Ours)} & \multicolumn{2}{c}{GPHH} & \multicolumn{2}{c}{EoH} & \multicolumn{2}{c}{MWKR} & \multicolumn{2}{c}{MOPNR} & \multicolumn{2}{c}{FIFO} & \multicolumn{2}{c}{SPT} & \multicolumn{2}{c}{INSA} & \multicolumn{2}{c}{CP-SAT} \\
+ &  &  & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) & $C_{\max}$ (Gap\%) & Time (ms) \\
+\midrule
+ta:15$\times$15 & 225 & 10 & \textbf{1416 (15.2)} & 35.1 & 1424 (15.9) & 29.5 & 1528 (24.3) & 21.0 & 1559 (26.9) & 9.9 & 1558 (26.8) & 9.9 & 1681 (36.9) & 9.9 & 1946 (58.4) & 9.9 & 1578 (28.4) & 68.8 & 1230 (0.0) & 29.81s \\
+ta:20$\times$20 & 400 & 10 & \textbf{1880 (16.3)} & 26.5 & 1913 (18.3) & 23.6 & 2018 (24.8) & 34.4 & 2068 (27.9) & 17.6 & 2068 (27.8) & 17.5 & 2273 (40.5) & 17.5 & 2678 (65.6) & 17.5 & 2093 (29.4) & 313.9 & 1643 (1.6) & 60.02s \\
+ta:30$\times$20 & 600 & 10 & \textbf{2334 (19.9)} & 55.9 & 2365 (21.5) & 35.2 & 2494 (28.1) & 51.7 & 2602 (33.6) & 38.8 & 2622 (34.7) & 38.7 & 2723 (39.9) & 38.5 & 3456 (77.4) & 36.0 & 2776 (42.5) & 2.91s & 2076 (6.6) & 60.02s \\
+ta:50$\times$20 & 1,000 & 10 & \textbf{3213 (13.0)} & 169.8 & 3284 (15.5) & 58.5 & 3428 (20.6) & 86.2 & 3545 (24.7) & 102.2 & 3524 (23.9) & 118.3 & 3589 (26.2) & 110.7 & 4882 (71.6) & 111.4 & 4018 (41.4) & 11.98s & 3018 (6.2) & 60.04s \\
+tai:100$\times$10 & 1,000 & 10 & \textbf{54926 (0.1)} & 189.0 & 55832 (1.8) & 59.0 & 55077 (0.4) & 86.5 & 56003 (2.1) & 133.6 & 56279 (2.6) & 114.5 & 56446 (2.9) & 120.1 & 77588 (41.5) & 104.4 & 62674 (14.3) & 26.85s & 54869 (0.0) & 15.99s \\
+ta:100$\times$20 & 2,000 & 10 & \textbf{5654 (5.4)} & 188.0 & 5765 (7.4) & 118.0 & 5817 (8.4) & 174.0 & 6017 (12.1) & 133.0 & 6020 (12.2) & 130.9 & 6145 (14.5) & 130.9 & 8415 (56.9) & 135.3 & 7349 (37.0) & 71.92s & 5664 (5.6) & 60.06s \\
+tai:100$\times$100 & 10,000 & 10 & 90410 (18.4) & 1.04s & \textbf{90002 (17.9)} & 596.1 & 101198 (32.6) & 871.4 & 100698 (31.9) & 750.7 & 100810 (32.1) & 851.5 & 109432 (43.4) & 809.9 & 129739 (70.0) & 675.8 & -- & -- & 91972 (20.5) & 60.06s \\
+tai:1000$\times$10 & 10,000 & 10 & 515558 (0.0) & 1.51s & 525500 (2.0) & 601.8 & 515561 (0.0) & 877.1 & 515434 (0.0) & 1.13s & \textbf{515430 (0.0)} & 1.14s & \textbf{515430 (0.0)} & 1.29s & 705066 (36.8) & 1.24s & -- & -- & 515430 (0.0) & 63.48s \\
+tai:1000$\times$100 & 100,000 & 10 & \textbf{538532 (2.6)} & 15.75s & 557972 (6.3) & 6.00s & 544232 (3.7) & 8.77s & 550514 (4.9) & 12.25s & 548399 (4.5) & 11.12s & 550560 (4.9) & 7.10s & 791616 (50.9) & 8.19s & -- & -- & -- & -- \\
+tai:1000$\times$1000 & 1,000,000 & 10 & \textbf{875656 (9.9)} & 76.14s & 884556 (11.0) & 59.77s & 1020788 (28.1) & 87.40s & 997403 (25.2) & 45.51s & 999055 (25.4) & 46.00s & 1054615 (32.4) & 44.69s & 1202268 (50.9) & 44.48s & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Scalability across Taillard (\texttt{ta}) and large Taillard (\texttt{tai}) benchmarks from 225 up to $10^5$--$10^6$ operations. Gap (\%) is computed relative to BKS when available, otherwise relative to the best solution across evaluated methods. INSA and CP-SAT are omitted (--) beyond their tractable operation limits. Best non-exact heuristic per scale in bold.}
+\label{tab:scalability}
+\end{table*}

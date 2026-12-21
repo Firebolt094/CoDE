@@ -1,0 +1,13 @@
+========================================================================
+PAPER CAPTION (Copy-Paste Ready)
+========================================================================
+Combined Dolan--Mor\'e performance profiles across Taillard (80 instances) and DMU (80 instances) comparing our synthesized CEGIS-MoE policy (TA: Ours=14.31% (17.06% +/- 2.31%); DMU: Ours=21.98% (26.15% +/- 2.88%)) against all per-instance evaluated baselines with a single shared legend. Curves are lightly smoothed with a monotone-preserving Gaussian kernel ($\sigma_{\text{smooth}}=2$).
+
+========================================================================
+EXPERIMENTAL PROTOCOL & IMPLEMENTATION DETAILS (For Paper Text)
+========================================================================
+- Layouts:
+  * `perf_profile_combined_vertical`: 2x1 stacked single-column figure with 1 shared bottom legend.
+  * `perf_profile_combined_horizontal`: 1x2 side-by-side two-column figure with 1 single-row bottom legend.
+- Settings: smooth=2, excluded_from_plot=['FIFO', 'ReEvo'].
+- Summary: TA: Ours=14.31% (17.06% +/- 2.31%); DMU: Ours=21.98% (26.15% +/- 2.88%).

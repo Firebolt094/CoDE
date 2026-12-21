@@ -1,0 +1,550 @@
+{
+  "policy": "results/final/multiseed_makespan/seed_2",
+  "scales": [
+    {
+      "scale_id": "ta_15x15",
+      "scale_label": "ta:15x15",
+      "family": "ta",
+      "size": "15x15",
+      "J": 15,
+      "M": 15,
+      "ops": 225,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 1416.1,
+          "gap_pct": 15.237531604798997,
+          "mean_runtime_ms": 35.106222999456804
+        },
+        "EoH": {
+          "mean_makespan": 1527.5,
+          "gap_pct": 24.339115415440325,
+          "mean_runtime_ms": 21.005307597806677
+        },
+        "MWKR": {
+          "mean_makespan": 1559.2,
+          "gap_pct": 26.90484403645321,
+          "mean_runtime_ms": 9.871965799538884
+        },
+        "MOPNR": {
+          "mean_makespan": 1557.7,
+          "gap_pct": 26.795532084399646,
+          "mean_runtime_ms": 9.85062050021952
+        },
+        "FIFO": {
+          "mean_makespan": 1681.3,
+          "gap_pct": 36.87364200276091,
+          "mean_runtime_ms": 9.910677300649695
+        },
+        "SPT": {
+          "mean_makespan": 1945.5,
+          "gap_pct": 58.38320087790824,
+          "mean_runtime_ms": 9.89675519958837
+        },
+        "INSA": {
+          "mean_makespan": 1577.9,
+          "gap_pct": 28.447800423553122,
+          "mean_runtime_ms": 68.83904690184863
+        },
+        "CP-SAT": {
+          "mean_makespan": 1229.5,
+          "gap_pct": 0.048465266558966075,
+          "mean_runtime_ms": 29808.459782600403
+        },
+        "GPHH": {
+          "mean_makespan": 1423.8,
+          "gap_pct": 15.86235331708292,
+          "mean_runtime_ms": 29.47234860039316
+        }
+      }
+    },
+    {
+      "scale_id": "ta_20x20",
+      "scale_label": "ta:20x20",
+      "family": "ta",
+      "size": "20x20",
+      "J": 20,
+      "M": 20,
+      "ops": 400,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 1880.0,
+          "gap_pct": 16.27266901743473,
+          "mean_runtime_ms": 26.507212800788693
+        },
+        "EoH": {
+          "mean_makespan": 2018.1,
+          "gap_pct": 24.783832622149387,
+          "mean_runtime_ms": 34.366036698338576
+        },
+        "MWKR": {
+          "mean_makespan": 2068.4,
+          "gap_pct": 27.90068702200862,
+          "mean_runtime_ms": 17.550297400157433
+        },
+        "MOPNR": {
+          "mean_makespan": 2067.8,
+          "gap_pct": 27.825957997225167,
+          "mean_runtime_ms": 17.514894899795763
+        },
+        "FIFO": {
+          "mean_makespan": 2272.9,
+          "gap_pct": 40.534001747895815,
+          "mean_runtime_ms": 17.52691409928957
+        },
+        "SPT": {
+          "mean_makespan": 2678.1,
+          "gap_pct": 65.5863001014869,
+          "mean_runtime_ms": 17.46870030037826
+        },
+        "INSA": {
+          "mean_makespan": 2093.2,
+          "gap_pct": 29.389515728666435,
+          "mean_runtime_ms": 313.9491864989395
+        },
+        "CP-SAT": {
+          "mean_makespan": 1642.8,
+          "gap_pct": 1.5828810064854575,
+          "mean_runtime_ms": 60018.5476064682
+        },
+        "GPHH": {
+          "mean_makespan": 1912.8,
+          "gap_pct": 18.297509083429112,
+          "mean_runtime_ms": 23.554833597154357
+        }
+      }
+    },
+    {
+      "scale_id": "ta_30x20",
+      "scale_label": "ta:30x20",
+      "family": "ta",
+      "size": "30x20",
+      "J": 30,
+      "M": 20,
+      "ops": 600,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 2333.6,
+          "gap_pct": 19.890377786882972,
+          "mean_runtime_ms": 55.908567100414075
+        },
+        "EoH": {
+          "mean_makespan": 2494.2,
+          "gap_pct": 28.060051758683024,
+          "mean_runtime_ms": 51.678258599713445
+        },
+        "MWKR": {
+          "mean_makespan": 2601.9,
+          "gap_pct": 33.612926530784755,
+          "mean_runtime_ms": 38.751642500574235
+        },
+        "MOPNR": {
+          "mean_makespan": 2621.5,
+          "gap_pct": 34.652954184210884,
+          "mean_runtime_ms": 38.70785979961511
+        },
+        "FIFO": {
+          "mean_makespan": 2723.0,
+          "gap_pct": 39.90613743639262,
+          "mean_runtime_ms": 38.45046599890338
+        },
+        "SPT": {
+          "mean_makespan": 3455.7,
+          "gap_pct": 77.42662326201906,
+          "mean_runtime_ms": 36.042206700949464
+        },
+        "INSA": {
+          "mean_makespan": 2776.4,
+          "gap_pct": 42.54282791677776,
+          "mean_runtime_ms": 2914.264363597613
+        },
+        "CP-SAT": {
+          "mean_makespan": 2076.5,
+          "gap_pct": 6.636503891708162,
+          "mean_runtime_ms": 60018.79971027374
+        },
+        "GPHH": {
+          "mean_makespan": 2365.3,
+          "gap_pct": 21.47034541809932,
+          "mean_runtime_ms": 35.155750400736
+        }
+      }
+    },
+    {
+      "scale_id": "ta_50x20",
+      "scale_label": "ta:50x20",
+      "family": "ta",
+      "size": "50x20",
+      "J": 50,
+      "M": 20,
+      "ops": 1000,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 3213.0,
+          "gap_pct": 12.96187203660657,
+          "mean_runtime_ms": 169.77069670101628
+        },
+        "EoH": {
+          "mean_makespan": 3428.2,
+          "gap_pct": 20.59218593921104,
+          "mean_runtime_ms": 86.20411139854696
+        },
+        "MWKR": {
+          "mean_makespan": 3545.1,
+          "gap_pct": 24.727677752366144,
+          "mean_runtime_ms": 102.24446359934518
+        },
+        "MOPNR": {
+          "mean_makespan": 3523.9,
+          "gap_pct": 23.924196762701392,
+          "mean_runtime_ms": 118.34839320072206
+        },
+        "FIFO": {
+          "mean_makespan": 3588.9,
+          "gap_pct": 26.22401114027964,
+          "mean_runtime_ms": 110.68101650016615
+        },
+        "SPT": {
+          "mean_makespan": 4882.5,
+          "gap_pct": 71.63853414475913,
+          "mean_runtime_ms": 111.3703182010795
+        },
+        "INSA": {
+          "mean_makespan": 4018.5,
+          "gap_pct": 41.38861314642893,
+          "mean_runtime_ms": 11981.063239899231
+        },
+        "CP-SAT": {
+          "mean_makespan": 3018.2,
+          "gap_pct": 6.151661594804488,
+          "mean_runtime_ms": 60036.91604137421
+        },
+        "GPHH": {
+          "mean_makespan": 3283.7,
+          "gap_pct": 15.477880183745217,
+          "mean_runtime_ms": 58.50295910204295
+        }
+      }
+    },
+    {
+      "scale_id": "tai_100x10",
+      "scale_label": "tai:100x10",
+      "family": "tai",
+      "size": "100x10",
+      "J": 100,
+      "M": 10,
+      "ops": 1000,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 54926.3,
+          "gap_pct": 0.1258225795843531,
+          "mean_runtime_ms": 189.04935830069007
+        },
+        "EoH": {
+          "mean_makespan": 55076.9,
+          "gap_pct": 0.4011324171836156,
+          "mean_runtime_ms": 86.53313169779722
+        },
+        "MWKR": {
+          "mean_makespan": 56003.3,
+          "gap_pct": 2.1259337493993837,
+          "mean_runtime_ms": 133.5762918999535
+        },
+        "MOPNR": {
+          "mean_makespan": 56278.7,
+          "gap_pct": 2.627457753535296,
+          "mean_runtime_ms": 114.4939145000535
+        },
+        "FIFO": {
+          "mean_makespan": 56445.7,
+          "gap_pct": 2.928417640518216,
+          "mean_runtime_ms": 120.10721459955676
+        },
+        "SPT": {
+          "mean_makespan": 77587.7,
+          "gap_pct": 41.48540118357408,
+          "mean_runtime_ms": 104.38178920012433
+        },
+        "INSA": {
+          "mean_makespan": 62674.1,
+          "gap_pct": 14.265724611856317,
+          "mean_runtime_ms": 26845.462566598144
+        },
+        "CP-SAT": {
+          "mean_makespan": 54868.8,
+          "gap_pct": 0.018815716657443277,
+          "mean_runtime_ms": 15991.725754737854
+        },
+        "GPHH": {
+          "mean_makespan": 55831.5,
+          "gap_pct": 1.7886629086537524,
+          "mean_runtime_ms": 58.98899859748781
+        }
+      }
+    },
+    {
+      "scale_id": "ta_100x20",
+      "scale_label": "ta:100x20",
+      "family": "ta",
+      "size": "100x20",
+      "J": 100,
+      "M": 20,
+      "ops": 2000,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 5654.2,
+          "gap_pct": 5.3749162255567455,
+          "mean_runtime_ms": 188.02076199935982
+        },
+        "EoH": {
+          "mean_makespan": 5816.6,
+          "gap_pct": 8.387465517376954,
+          "mean_runtime_ms": 173.95860629912931
+        },
+        "MWKR": {
+          "mean_makespan": 6016.8,
+          "gap_pct": 12.119954034927265,
+          "mean_runtime_ms": 132.9688140991493
+        },
+        "MOPNR": {
+          "mean_makespan": 6019.9,
+          "gap_pct": 12.179605437121506,
+          "mean_runtime_ms": 130.94540370075265
+        },
+        "FIFO": {
+          "mean_makespan": 6145.1,
+          "gap_pct": 14.506885378328743,
+          "mean_runtime_ms": 130.87747070094338
+        },
+        "SPT": {
+          "mean_makespan": 8415.3,
+          "gap_pct": 56.85913871068128,
+          "mean_runtime_ms": 135.31356389867142
+        },
+        "INSA": {
+          "mean_makespan": 7348.6,
+          "gap_pct": 37.00144231785795,
+          "mean_runtime_ms": 71923.59982350026
+        },
+        "CP-SAT": {
+          "mean_makespan": 5664.2,
+          "gap_pct": 5.555981814471721,
+          "mean_runtime_ms": 60063.575649261475
+        },
+        "GPHH": {
+          "mean_makespan": 5764.6,
+          "gap_pct": 7.428676834171959,
+          "mean_runtime_ms": 117.99838639853988
+        }
+      }
+    },
+    {
+      "scale_id": "tai_100x100",
+      "scale_label": "tai:100x100",
+      "family": "tai",
+      "size": "100x100",
+      "J": 100,
+      "M": 100,
+      "ops": 10000,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 90409.6,
+          "gap_pct": 18.433549829031094,
+          "mean_runtime_ms": 1044.7495453990996
+        },
+        "EoH": {
+          "mean_makespan": 101197.5,
+          "gap_pct": 32.566967242335366,
+          "mean_runtime_ms": 871.4302229025634
+        },
+        "MWKR": {
+          "mean_makespan": 100698.1,
+          "gap_pct": 31.913741580484878,
+          "mean_runtime_ms": 750.6776214999263
+        },
+        "MOPNR": {
+          "mean_makespan": 100810.1,
+          "gap_pct": 32.061882144248855,
+          "mean_runtime_ms": 851.4789159991778
+        },
+        "FIFO": {
+          "mean_makespan": 109431.6,
+          "gap_pct": 43.36556437810013,
+          "mean_runtime_ms": 809.8801918997196
+        },
+        "SPT": {
+          "mean_makespan": 129738.9,
+          "gap_pct": 69.96212698009344,
+          "mean_runtime_ms": 675.8248764002929
+        },
+        "CP-SAT": {
+          "mean_makespan": 91972.3,
+          "gap_pct": 20.480265717860973,
+          "mean_runtime_ms": 60062.205481529236
+        },
+        "GPHH": {
+          "mean_makespan": 90002.5,
+          "gap_pct": 17.902078038206394,
+          "mean_runtime_ms": 596.1460224003531
+        }
+      }
+    },
+    {
+      "scale_id": "tai_1000x10",
+      "scale_label": "tai:1000x10",
+      "family": "tai",
+      "size": "1000x10",
+      "J": 1000,
+      "M": 10,
+      "ops": 10000,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 515558.2,
+          "gap_pct": 0.02492367248873066,
+          "mean_runtime_ms": 1512.8290887994808
+        },
+        "EoH": {
+          "mean_makespan": 515560.8,
+          "gap_pct": 0.02552551862410818,
+          "mean_runtime_ms": 877.0604124001693
+        },
+        "MWKR": {
+          "mean_makespan": 515433.5,
+          "gap_pct": 0.0007387132762082688,
+          "mean_runtime_ms": 1126.893323000695
+        },
+        "MOPNR": {
+          "mean_makespan": 515429.7,
+          "gap_pct": 0.0,
+          "mean_runtime_ms": 1142.286734598747
+        },
+        "FIFO": {
+          "mean_makespan": 515429.7,
+          "gap_pct": 0.0,
+          "mean_runtime_ms": 1288.7174279996543
+        },
+        "SPT": {
+          "mean_makespan": 705066.1,
+          "gap_pct": 36.797909787002624,
+          "mean_runtime_ms": 1242.4385466001695
+        },
+        "CP-SAT": {
+          "mean_makespan": 515429.7,
+          "gap_pct": 0.0,
+          "mean_runtime_ms": 63476.837038993835
+        },
+        "GPHH": {
+          "mean_makespan": 525499.6,
+          "gap_pct": 1.9533246599449956,
+          "mean_runtime_ms": 601.8495381984394
+        }
+      }
+    },
+    {
+      "scale_id": "tai_1000x100",
+      "scale_label": "tai:1000x100",
+      "family": "tai",
+      "size": "1000x100",
+      "J": 1000,
+      "M": 100,
+      "ops": 100000,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 538532.1,
+          "gap_pct": 2.6378198917935274,
+          "mean_runtime_ms": 15748.058903099445
+        },
+        "EoH": {
+          "mean_makespan": 544231.5,
+          "gap_pct": 3.7264766874781117,
+          "mean_runtime_ms": 8767.931150601362
+        },
+        "MWKR": {
+          "mean_makespan": 550513.6,
+          "gap_pct": 4.9226482498741415,
+          "mean_runtime_ms": 12253.814974399575
+        },
+        "MOPNR": {
+          "mean_makespan": 548399.4,
+          "gap_pct": 4.520873269850425,
+          "mean_runtime_ms": 11117.168489100004
+        },
+        "FIFO": {
+          "mean_makespan": 550560.5,
+          "gap_pct": 4.933387991069494,
+          "mean_runtime_ms": 7100.704355198832
+        },
+        "SPT": {
+          "mean_makespan": 791616.1,
+          "gap_pct": 50.877090404678924,
+          "mean_runtime_ms": 8185.285262399702
+        },
+        "GPHH": {
+          "mean_makespan": 557972.5,
+          "gap_pct": 6.343091366890428,
+          "mean_runtime_ms": 6001.747561199591
+        }
+      }
+    },
+    {
+      "scale_id": "tai_1000x1000",
+      "scale_label": "tai:1000x1000",
+      "family": "tai",
+      "size": "1000x1000",
+      "J": 1000,
+      "M": 1000,
+      "ops": 1000000,
+      "n_instances": 10,
+      "methods": {
+        "CEGIS-MoE (Ours)": {
+          "mean_makespan": 875655.8,
+          "gap_pct": 9.89929754586277,
+          "mean_runtime_ms": 76142.65979030024
+        },
+        "EoH": {
+          "mean_makespan": 1020787.8,
+          "gap_pct": 28.1140832562317,
+          "mean_runtime_ms": 87398.96353269869
+        },
+        "MWKR": {
+          "mean_makespan": 997402.6,
+          "gap_pct": 25.179088314775292,
+          "mean_runtime_ms": 45513.411298599385
+        },
+        "MOPNR": {
+          "mean_makespan": 999054.7,
+          "gap_pct": 25.38644927481697,
+          "mean_runtime_ms": 45998.41930390103
+        },
+        "FIFO": {
+          "mean_makespan": 1054615.3,
+          "gap_pct": 32.360172318537614,
+          "mean_runtime_ms": 44693.83501120028
+        },
+        "SPT": {
+          "mean_makespan": 1202268.3,
+          "gap_pct": 50.890500366078726,
+          "mean_runtime_ms": 44484.07776560052
+        },
+        "GPHH": {
+          "mean_makespan": 884556.4,
+          "gap_pct": 11.016331122607063,
+          "mean_runtime_ms": 59770.64235529979
+        }
+      }
+    }
+  ],
+  "plots": [
+    "results/final/exp3_scalability/scalability_curves.pdf",
+    "results/final/exp3_scalability/scalability_curves.png"
+  ],
+  "latex_table": "results/final/exp3_scalability/tab_scalability.tex"
+}

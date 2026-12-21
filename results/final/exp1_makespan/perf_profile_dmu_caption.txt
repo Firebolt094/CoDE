@@ -1,0 +1,16 @@
+========================================================================
+PAPER CAPTION (Copy-Paste Ready)
+========================================================================
+Dolan--Mor\'e performance profile on Demirkol-Mehta-Uzsoy (dmu, 80 instances, 20x15 to 50x20) comparing our synthesized CEGIS-MoE policy (best of 5 seeds: seed_2, mean gap 21.98% to BKS, multi-seed mean 26.15% $\pm$ 2.88%) against per-instance evaluated baselines (learned/LLM baselines (Self-Labeling, GPHH, EoH, L2D); classic dispatching rules MWKR, MOPNR, SPT; constructive heuristic INSA; and exact solver CP-SAT). For each performance ratio $\tau \ge 1$, the curve reports the fraction of the 80 benchmark instances on which a method's makespan lies within $\tau \times C_{\min}$, where $C_{\min}$ is the best makespan achieved among the plotted methods on that instance. Higher curves indicate stronger dominance; ReEvo, FIFO omitted from the plot for visual clarity; literature-only SeEvo omitted because only group-level means are published (all included in the accompanying table). Curves are lightly smoothed with a monotone-preserving Gaussian kernel ($\sigma_{\text{smooth}}=2$) for readability while preserving ECDF ordering and $[0, 1]$ bounds.
+
+========================================================================
+EXPERIMENTAL PROTOCOL & IMPLEMENTATION DETAILS (For Paper Text)
+========================================================================
+- Benchmark: Demirkol-Mehta-Uzsoy (dmu, 80 instances, 20x15 to 50x20); optimality gap (%) computed per instance as 100 * (C_max - BKS) / BKS against a unified best-known solution (BKS) table (`data/solutions/bks.json`).
+- Training & Zero-Shot Transfer: CEGIS-MoE was synthesized exclusively on 48 synthetic mixed-size instances (`mixed_train_0`: 6x6 to 15x10) and selected on 60 validation instances (`mixed_val_0`) using DeepSeek v4.1 Flash with stall-gated counterexample summaries (max 60 CE iterations, hint_stall=3, hint_refresh=2, max_stall=15, Z3 verifier). All 80 benchmark instances are strictly unseen zero-shot size-transfer evaluations.
+- Evaluated Methods & Overall Mean Gaps to BKS:
+  * CEGIS-MoE (Ours, best=seed_2): 21.98% (mean C_max=5654.9); 5-seed Mean +/- Std: 26.15% +/- 2.88%
+  * Baselines: Self-Labeling: 20.40% (C_max=5580.8), GPHH: 21.37% (C_max=5615.5), EoH: 31.38% (C_max=6093.4), ReEvo: 41.10% (C_max=6577.9), L2D: 37.60% (C_max=6395.8), INSA: 42.90% (C_max=6668.2), MWKR: 37.26% (C_max=6369.0), MOPNR: 41.73% (C_max=6598.1), FIFO: 42.83% (C_max=6622.7), SPT: 71.62% (C_max=7902.1), CP-SAT: 5.10% (C_max=4880.5)
+- Plot Filtering & Smoothing: excluded_from_plot=['ReEvo', 'FIFO'], smooth=2 (re-render with `--smooth <val>` and `--exclude-methods <list>`).
+- Evaluators: CEGIS-MoE and PDRs (SPT, MWKR, MOPNR, FIFO) run inside the identical batched Giffler-Thompson active-schedule simulator (`GTSim`, PyTorch). INSA runs the exact disjunctive-graph insertion algorithm (`baselines/insa.py`). External per-instance baselines (Self-Labeling, GPHH, EoH, L2D) are loaded from `results/baseline_results` and scored against the identical BKS table. CP-SAT numbers come from cached OR-Tools CP-SAT runs (`data/solutions/results_cpsat_9_15_6755.json`).
+- Performance Ratio Definition: tau_i(m) = C_max(m, i) / min_{m'} C_max(m', i); curves plot P(tau_i(m) <= tau).

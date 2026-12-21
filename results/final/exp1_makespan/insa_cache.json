@@ -1,0 +1,1286 @@
+{
+  "ta": {
+    "ta01js": {
+      "name": "ta01js",
+      "size": "15x15",
+      "makespan": 1625.0,
+      "bks": 1231.0,
+      "gap_pct": 32.00649878147847,
+      "runtime_ms": 67.83534400165081
+    },
+    "ta02js": {
+      "name": "ta02js",
+      "size": "15x15",
+      "makespan": 1565.0,
+      "bks": 1244.0,
+      "gap_pct": 25.80385852090032,
+      "runtime_ms": 67.9174039978534
+    },
+    "ta03js": {
+      "name": "ta03js",
+      "size": "15x15",
+      "makespan": 1659.0,
+      "bks": 1218.0,
+      "gap_pct": 36.206896551724135,
+      "runtime_ms": 65.38925500353798
+    },
+    "ta04js": {
+      "name": "ta04js",
+      "size": "15x15",
+      "makespan": 1591.0,
+      "bks": 1175.0,
+      "gap_pct": 35.40425531914894,
+      "runtime_ms": 68.97569699503947
+    },
+    "ta05js": {
+      "name": "ta05js",
+      "size": "15x15",
+      "makespan": 1597.0,
+      "bks": 1224.0,
+      "gap_pct": 30.47385620915033,
+      "runtime_ms": 69.55202401150018
+    },
+    "ta06js": {
+      "name": "ta06js",
+      "size": "15x15",
+      "makespan": 1539.0,
+      "bks": 1238.0,
+      "gap_pct": 24.31340872374798,
+      "runtime_ms": 69.8669279954629
+    },
+    "ta07js": {
+      "name": "ta07js",
+      "size": "15x15",
+      "makespan": 1452.0,
+      "bks": 1227.0,
+      "gap_pct": 18.337408312958438,
+      "runtime_ms": 68.69677400391083
+    },
+    "ta08js": {
+      "name": "ta08js",
+      "size": "15x15",
+      "makespan": 1531.0,
+      "bks": 1217.0,
+      "gap_pct": 25.80115036976171,
+      "runtime_ms": 67.11900499067269
+    },
+    "ta09js": {
+      "name": "ta09js",
+      "size": "15x15",
+      "makespan": 1599.0,
+      "bks": 1274.0,
+      "gap_pct": 25.510204081632654,
+      "runtime_ms": 67.89204399683513
+    },
+    "ta10js": {
+      "name": "ta10js",
+      "size": "15x15",
+      "makespan": 1621.0,
+      "bks": 1241.0,
+      "gap_pct": 30.620467365028205,
+      "runtime_ms": 66.7141209996771
+    },
+    "ta11js": {
+      "name": "ta11js",
+      "size": "20x15",
+      "makespan": 1766.0,
+      "bks": 1357.0,
+      "gap_pct": 30.140014738393518,
+      "runtime_ms": 166.21995900641195
+    },
+    "ta12js": {
+      "name": "ta12js",
+      "size": "20x15",
+      "makespan": 1748.0,
+      "bks": 1367.0,
+      "gap_pct": 27.87125091441112,
+      "runtime_ms": 169.97130399977323
+    },
+    "ta13js": {
+      "name": "ta13js",
+      "size": "20x15",
+      "makespan": 1849.0,
+      "bks": 1342.0,
+      "gap_pct": 37.77943368107303,
+      "runtime_ms": 166.80589700990822
+    },
+    "ta14js": {
+      "name": "ta14js",
+      "size": "20x15",
+      "makespan": 1678.0,
+      "bks": 1345.0,
+      "gap_pct": 24.75836431226766,
+      "runtime_ms": 168.86580000573304
+    },
+    "ta15js": {
+      "name": "ta15js",
+      "size": "20x15",
+      "makespan": 1748.0,
+      "bks": 1339.0,
+      "gap_pct": 30.545182972367442,
+      "runtime_ms": 169.3124750017887
+    },
+    "ta16js": {
+      "name": "ta16js",
+      "size": "20x15",
+      "makespan": 1811.0,
+      "bks": 1360.0,
+      "gap_pct": 33.161764705882355,
+      "runtime_ms": 167.66173599171452
+    },
+    "ta17js": {
+      "name": "ta17js",
+      "size": "20x15",
+      "makespan": 1750.0,
+      "bks": 1462.0,
+      "gap_pct": 19.699042407660738,
+      "runtime_ms": 167.2825819987338
+    },
+    "ta18js": {
+      "name": "ta18js",
+      "size": "20x15",
+      "makespan": 1899.0,
+      "bks": 1396.0,
+      "gap_pct": 36.03151862464183,
+      "runtime_ms": 166.4379920111969
+    },
+    "ta19js": {
+      "name": "ta19js",
+      "size": "20x15",
+      "makespan": 1790.0,
+      "bks": 1332.0,
+      "gap_pct": 34.38438438438439,
+      "runtime_ms": 165.0662559986813
+    },
+    "ta20js": {
+      "name": "ta20js",
+      "size": "20x15",
+      "makespan": 1784.0,
+      "bks": 1348.0,
+      "gap_pct": 32.34421364985163,
+      "runtime_ms": 162.57361600582954
+    },
+    "ta21js": {
+      "name": "ta21js",
+      "size": "20x20",
+      "makespan": 2064.0,
+      "bks": 1642.0,
+      "gap_pct": 25.700365408038977,
+      "runtime_ms": 302.42479300068226
+    },
+    "ta22js": {
+      "name": "ta22js",
+      "size": "20x20",
+      "makespan": 2042.0,
+      "bks": 1600.0,
+      "gap_pct": 27.625,
+      "runtime_ms": 302.50003399851266
+    },
+    "ta23js": {
+      "name": "ta23js",
+      "size": "20x20",
+      "makespan": 1975.0,
+      "bks": 1557.0,
+      "gap_pct": 26.846499678869623,
+      "runtime_ms": 314.2182619922096
+    },
+    "ta24js": {
+      "name": "ta24js",
+      "size": "20x20",
+      "makespan": 2205.0,
+      "bks": 1644.0,
+      "gap_pct": 34.12408759124087,
+      "runtime_ms": 309.38482499914244
+    },
+    "ta25js": {
+      "name": "ta25js",
+      "size": "20x20",
+      "makespan": 2102.0,
+      "bks": 1595.0,
+      "gap_pct": 31.786833855799372,
+      "runtime_ms": 307.07713800075
+    },
+    "ta26js": {
+      "name": "ta26js",
+      "size": "20x20",
+      "makespan": 2032.0,
+      "bks": 1643.0,
+      "gap_pct": 23.676202069385273,
+      "runtime_ms": 316.5792610088829
+    },
+    "ta27js": {
+      "name": "ta27js",
+      "size": "20x20",
+      "makespan": 2266.0,
+      "bks": 1680.0,
+      "gap_pct": 34.88095238095238,
+      "runtime_ms": 309.6931389882229
+    },
+    "ta28js": {
+      "name": "ta28js",
+      "size": "20x20",
+      "makespan": 2066.0,
+      "bks": 1603.0,
+      "gap_pct": 28.883343730505302,
+      "runtime_ms": 303.2880139944609
+    },
+    "ta29js": {
+      "name": "ta29js",
+      "size": "20x20",
+      "makespan": 2208.0,
+      "bks": 1625.0,
+      "gap_pct": 35.87692307692308,
+      "runtime_ms": 293.63539899350144
+    },
+    "ta30js": {
+      "name": "ta30js",
+      "size": "20x20",
+      "makespan": 1972.0,
+      "bks": 1584.0,
+      "gap_pct": 24.494949494949495,
+      "runtime_ms": 320.2698439999949
+    },
+    "ta31js": {
+      "name": "ta31js",
+      "size": "30x15",
+      "makespan": 2243.0,
+      "bks": 1764.0,
+      "gap_pct": 27.15419501133787,
+      "runtime_ms": 590.8766509965062
+    },
+    "ta32js": {
+      "name": "ta32js",
+      "size": "30x15",
+      "makespan": 2512.0,
+      "bks": 1783.0,
+      "gap_pct": 40.88614694335389,
+      "runtime_ms": 585.1567330100806
+    },
+    "ta33js": {
+      "name": "ta33js",
+      "size": "30x15",
+      "makespan": 2521.0,
+      "bks": 1791.0,
+      "gap_pct": 40.759352317141264,
+      "runtime_ms": 580.4391780111473
+    },
+    "ta34js": {
+      "name": "ta34js",
+      "size": "30x15",
+      "makespan": 2523.0,
+      "bks": 1828.0,
+      "gap_pct": 38.01969365426696,
+      "runtime_ms": 562.094930006424
+    },
+    "ta35js": {
+      "name": "ta35js",
+      "size": "30x15",
+      "makespan": 2497.0,
+      "bks": 2007.0,
+      "gap_pct": 24.41454907822621,
+      "runtime_ms": 572.4268119956832
+    },
+    "ta36js": {
+      "name": "ta36js",
+      "size": "30x15",
+      "makespan": 2305.0,
+      "bks": 1819.0,
+      "gap_pct": 26.717976910390323,
+      "runtime_ms": 563.5331369994674
+    },
+    "ta37js": {
+      "name": "ta37js",
+      "size": "30x15",
+      "makespan": 2360.0,
+      "bks": 1771.0,
+      "gap_pct": 33.258046301524566,
+      "runtime_ms": 560.495511002955
+    },
+    "ta38js": {
+      "name": "ta38js",
+      "size": "30x15",
+      "makespan": 2282.0,
+      "bks": 1673.0,
+      "gap_pct": 36.40167364016737,
+      "runtime_ms": 572.074228010024
+    },
+    "ta39js": {
+      "name": "ta39js",
+      "size": "30x15",
+      "makespan": 2394.0,
+      "bks": 1795.0,
+      "gap_pct": 33.370473537604454,
+      "runtime_ms": 580.2155349956593
+    },
+    "ta40js": {
+      "name": "ta40js",
+      "size": "30x15",
+      "makespan": 2303.0,
+      "bks": 1669.0,
+      "gap_pct": 37.98681845416417,
+      "runtime_ms": 587.8418359934585
+    },
+    "ta41js": {
+      "name": "ta41js",
+      "size": "30x20",
+      "makespan": 3143.0,
+      "bks": 2005.0,
+      "gap_pct": 56.758104738154614,
+      "runtime_ms": 1046.0936460003722
+    },
+    "ta42js": {
+      "name": "ta42js",
+      "size": "30x20",
+      "makespan": 2838.0,
+      "bks": 1937.0,
+      "gap_pct": 46.515229736706246,
+      "runtime_ms": 1057.7093530009734
+    },
+    "ta43js": {
+      "name": "ta43js",
+      "size": "30x20",
+      "makespan": 2593.0,
+      "bks": 1846.0,
+      "gap_pct": 40.465872156013,
+      "runtime_ms": 1025.4627719987184
+    },
+    "ta44js": {
+      "name": "ta44js",
+      "size": "30x20",
+      "makespan": 2784.0,
+      "bks": 1978.0,
+      "gap_pct": 40.74823053589484,
+      "runtime_ms": 1020.4680419992656
+    },
+    "ta45js": {
+      "name": "ta45js",
+      "size": "30x20",
+      "makespan": 2707.0,
+      "bks": 1997.0,
+      "gap_pct": 35.55332999499249,
+      "runtime_ms": 1042.1882000082405
+    },
+    "ta46js": {
+      "name": "ta46js",
+      "size": "30x20",
+      "makespan": 2799.0,
+      "bks": 2002.0,
+      "gap_pct": 39.81018981018981,
+      "runtime_ms": 1079.6663939981954
+    },
+    "ta47js": {
+      "name": "ta47js",
+      "size": "30x20",
+      "makespan": 2669.0,
+      "bks": 1889.0,
+      "gap_pct": 41.291688724192696,
+      "runtime_ms": 1037.2710920055397
+    },
+    "ta48js": {
+      "name": "ta48js",
+      "size": "30x20",
+      "makespan": 2605.0,
+      "bks": 1937.0,
+      "gap_pct": 34.48631905007744,
+      "runtime_ms": 1043.8516509893816
+    },
+    "ta49js": {
+      "name": "ta49js",
+      "size": "30x20",
+      "makespan": 2816.0,
+      "bks": 1960.0,
+      "gap_pct": 43.673469387755105,
+      "runtime_ms": 1020.1182790042367
+    },
+    "ta50js": {
+      "name": "ta50js",
+      "size": "30x20",
+      "makespan": 2810.0,
+      "bks": 1923.0,
+      "gap_pct": 46.125845033801355,
+      "runtime_ms": 1008.795404995908
+    },
+    "ta51js": {
+      "name": "ta51js",
+      "size": "50x15",
+      "makespan": 3743.0,
+      "bks": 2760.0,
+      "gap_pct": 35.61594202898551,
+      "runtime_ms": 2592.1788870036835
+    },
+    "ta52js": {
+      "name": "ta52js",
+      "size": "50x15",
+      "makespan": 3931.0,
+      "bks": 2756.0,
+      "gap_pct": 42.634252539912914,
+      "runtime_ms": 2608.1315360061126
+    },
+    "ta53js": {
+      "name": "ta53js",
+      "size": "50x15",
+      "makespan": 3605.0,
+      "bks": 2717.0,
+      "gap_pct": 32.683106367316896,
+      "runtime_ms": 2580.27372599463
+    },
+    "ta54js": {
+      "name": "ta54js",
+      "size": "50x15",
+      "makespan": 3673.0,
+      "bks": 2839.0,
+      "gap_pct": 29.376541035575908,
+      "runtime_ms": 2627.631178009324
+    },
+    "ta55js": {
+      "name": "ta55js",
+      "size": "50x15",
+      "makespan": 3728.0,
+      "bks": 2679.0,
+      "gap_pct": 39.15640164240388,
+      "runtime_ms": 2605.8760899904883
+    },
+    "ta56js": {
+      "name": "ta56js",
+      "size": "50x15",
+      "makespan": 3844.0,
+      "bks": 2781.0,
+      "gap_pct": 38.22366055375765,
+      "runtime_ms": 2657.5249129964504
+    },
+    "ta57js": {
+      "name": "ta57js",
+      "size": "50x15",
+      "makespan": 3922.0,
+      "bks": 2943.0,
+      "gap_pct": 33.265375467210326,
+      "runtime_ms": 2635.8846799994353
+    },
+    "ta58js": {
+      "name": "ta58js",
+      "size": "50x15",
+      "makespan": 3846.0,
+      "bks": 2885.0,
+      "gap_pct": 33.310225303292896,
+      "runtime_ms": 2668.930672996794
+    },
+    "ta59js": {
+      "name": "ta59js",
+      "size": "50x15",
+      "makespan": 3710.0,
+      "bks": 2655.0,
+      "gap_pct": 39.73634651600753,
+      "runtime_ms": 2557.9936070134863
+    },
+    "ta60js": {
+      "name": "ta60js",
+      "size": "50x15",
+      "makespan": 3697.0,
+      "bks": 2723.0,
+      "gap_pct": 35.76937201615865,
+      "runtime_ms": 2517.363266000757
+    },
+    "ta61js": {
+      "name": "ta61js",
+      "size": "50x20",
+      "makespan": 4067.0,
+      "bks": 2868.0,
+      "gap_pct": 41.80613668061367,
+      "runtime_ms": 4588.490447000368
+    },
+    "ta62js": {
+      "name": "ta62js",
+      "size": "50x20",
+      "makespan": 3985.0,
+      "bks": 2869.0,
+      "gap_pct": 38.89857093063785,
+      "runtime_ms": 4746.691025007749
+    },
+    "ta63js": {
+      "name": "ta63js",
+      "size": "50x20",
+      "makespan": 3956.0,
+      "bks": 2755.0,
+      "gap_pct": 43.5934664246824,
+      "runtime_ms": 4620.428120993893
+    },
+    "ta64js": {
+      "name": "ta64js",
+      "size": "50x20",
+      "makespan": 3845.0,
+      "bks": 2702.0,
+      "gap_pct": 42.3019985196151,
+      "runtime_ms": 4663.4648609906435
+    },
+    "ta65js": {
+      "name": "ta65js",
+      "size": "50x20",
+      "makespan": 3928.0,
+      "bks": 2725.0,
+      "gap_pct": 44.146788990825684,
+      "runtime_ms": 4633.889170014299
+    },
+    "ta66js": {
+      "name": "ta66js",
+      "size": "50x20",
+      "makespan": 3960.0,
+      "bks": 2845.0,
+      "gap_pct": 39.19156414762742,
+      "runtime_ms": 4688.531688996591
+    },
+    "ta67js": {
+      "name": "ta67js",
+      "size": "50x20",
+      "makespan": 4102.0,
+      "bks": 2825.0,
+      "gap_pct": 45.203539823008846,
+      "runtime_ms": 4644.91445699241
+    },
+    "ta68js": {
+      "name": "ta68js",
+      "size": "50x20",
+      "makespan": 3978.0,
+      "bks": 2784.0,
+      "gap_pct": 42.887931034482754,
+      "runtime_ms": 5593.402441998478
+    },
+    "ta69js": {
+      "name": "ta69js",
+      "size": "50x20",
+      "makespan": 4126.0,
+      "bks": 3071.0,
+      "gap_pct": 34.35363073917291,
+      "runtime_ms": 4560.657877998892
+    },
+    "ta70js": {
+      "name": "ta70js",
+      "size": "50x20",
+      "makespan": 4238.0,
+      "bks": 2995.0,
+      "gap_pct": 41.502504173622704,
+      "runtime_ms": 4789.73251899879
+    },
+    "ta71js": {
+      "name": "ta71js",
+      "size": "100x20",
+      "makespan": 7517.0,
+      "bks": 5464.0,
+      "gap_pct": 37.573206442166914,
+      "runtime_ms": 35196.58071400772
+    },
+    "ta72js": {
+      "name": "ta72js",
+      "size": "100x20",
+      "makespan": 7381.0,
+      "bks": 5181.0,
+      "gap_pct": 42.462845010615716,
+      "runtime_ms": 34872.14738500188
+    },
+    "ta73js": {
+      "name": "ta73js",
+      "size": "100x20",
+      "makespan": 7339.0,
+      "bks": 5568.0,
+      "gap_pct": 31.80675287356322,
+      "runtime_ms": 34607.71485300211
+    },
+    "ta74js": {
+      "name": "ta74js",
+      "size": "100x20",
+      "makespan": 7336.0,
+      "bks": 5339.0,
+      "gap_pct": 37.40400824124368,
+      "runtime_ms": 34554.35561899503
+    },
+    "ta75js": {
+      "name": "ta75js",
+      "size": "100x20",
+      "makespan": 7316.0,
+      "bks": 5392.0,
+      "gap_pct": 35.682492581602375,
+      "runtime_ms": 35680.976044997806
+    },
+    "ta76js": {
+      "name": "ta76js",
+      "size": "100x20",
+      "makespan": 7423.0,
+      "bks": 5342.0,
+      "gap_pct": 38.95544739797829,
+      "runtime_ms": 35644.67931599938
+    },
+    "ta77js": {
+      "name": "ta77js",
+      "size": "100x20",
+      "makespan": 7340.0,
+      "bks": 5436.0,
+      "gap_pct": 35.02575423105224,
+      "runtime_ms": 34762.96928500233
+    },
+    "ta78js": {
+      "name": "ta78js",
+      "size": "100x20",
+      "makespan": 7272.0,
+      "bks": 5394.0,
+      "gap_pct": 34.81646273637375,
+      "runtime_ms": 34494.85619699408
+    },
+    "ta79js": {
+      "name": "ta79js",
+      "size": "100x20",
+      "makespan": 7410.0,
+      "bks": 5358.0,
+      "gap_pct": 38.297872340425535,
+      "runtime_ms": 35071.1619839858
+    },
+    "ta80js": {
+      "name": "ta80js",
+      "size": "100x20",
+      "makespan": 7152.0,
+      "bks": 5183.0,
+      "gap_pct": 37.989581323557786,
+      "runtime_ms": 34365.05953500455
+    }
+  },
+  "dmu": {
+    "dmu01": {
+      "name": "dmu01",
+      "size": "20x15",
+      "makespan": 3227.0,
+      "bks": 2563.0,
+      "gap_pct": 25.9071400702302,
+      "runtime_ms": 161.86533399741165
+    },
+    "dmu02": {
+      "name": "dmu02",
+      "size": "20x15",
+      "makespan": 3481.0,
+      "bks": 2706.0,
+      "gap_pct": 28.640059127864003,
+      "runtime_ms": 221.255791009753
+    },
+    "dmu03": {
+      "name": "dmu03",
+      "size": "20x15",
+      "makespan": 3749.0,
+      "bks": 2731.0,
+      "gap_pct": 37.275723178322956,
+      "runtime_ms": 167.0835969998734
+    },
+    "dmu04": {
+      "name": "dmu04",
+      "size": "20x15",
+      "makespan": 3348.0,
+      "bks": 2669.0,
+      "gap_pct": 25.44023979018359,
+      "runtime_ms": 173.77908699563704
+    },
+    "dmu05": {
+      "name": "dmu05",
+      "size": "20x15",
+      "makespan": 3780.0,
+      "bks": 2749.0,
+      "gap_pct": 37.50454710803929,
+      "runtime_ms": 177.00599700037856
+    },
+    "dmu06": {
+      "name": "dmu06",
+      "size": "20x20",
+      "makespan": 4433.0,
+      "bks": 3244.0,
+      "gap_pct": 36.65228113440197,
+      "runtime_ms": 322.119628006476
+    },
+    "dmu07": {
+      "name": "dmu07",
+      "size": "20x20",
+      "makespan": 3946.0,
+      "bks": 3046.0,
+      "gap_pct": 29.546946815495733,
+      "runtime_ms": 321.18258699483704
+    },
+    "dmu08": {
+      "name": "dmu08",
+      "size": "20x20",
+      "makespan": 4316.0,
+      "bks": 3188.0,
+      "gap_pct": 35.38268506900879,
+      "runtime_ms": 345.6669829902239
+    },
+    "dmu09": {
+      "name": "dmu09",
+      "size": "20x20",
+      "makespan": 4112.0,
+      "bks": 3092.0,
+      "gap_pct": 32.988357050452784,
+      "runtime_ms": 318.53520500590093
+    },
+    "dmu10": {
+      "name": "dmu10",
+      "size": "20x20",
+      "makespan": 3893.0,
+      "bks": 2984.0,
+      "gap_pct": 30.462466487935657,
+      "runtime_ms": 302.46668100880925
+    },
+    "dmu11": {
+      "name": "dmu11",
+      "size": "30x15",
+      "makespan": 4665.0,
+      "bks": 3430.0,
+      "gap_pct": 36.005830903790084,
+      "runtime_ms": 589.6497880021343
+    },
+    "dmu12": {
+      "name": "dmu12",
+      "size": "30x15",
+      "makespan": 5063.0,
+      "bks": 3492.0,
+      "gap_pct": 44.988545246277205,
+      "runtime_ms": 609.0887330065016
+    },
+    "dmu13": {
+      "name": "dmu13",
+      "size": "30x15",
+      "makespan": 5065.0,
+      "bks": 3681.0,
+      "gap_pct": 37.598478674273295,
+      "runtime_ms": 635.5047620018013
+    },
+    "dmu14": {
+      "name": "dmu14",
+      "size": "30x15",
+      "makespan": 4405.0,
+      "bks": 3394.0,
+      "gap_pct": 29.787860931054805,
+      "runtime_ms": 615.2484570047818
+    },
+    "dmu15": {
+      "name": "dmu15",
+      "size": "30x15",
+      "makespan": 4691.0,
+      "bks": 3343.0,
+      "gap_pct": 40.32306311696081,
+      "runtime_ms": 633.4257459966466
+    },
+    "dmu16": {
+      "name": "dmu16",
+      "size": "30x20",
+      "makespan": 5172.0,
+      "bks": 3744.0,
+      "gap_pct": 38.141025641025635,
+      "runtime_ms": 1091.6723789996468
+    },
+    "dmu17": {
+      "name": "dmu17",
+      "size": "30x20",
+      "makespan": 5254.0,
+      "bks": 3811.0,
+      "gap_pct": 37.86407766990291,
+      "runtime_ms": 1017.0635980030056
+    },
+    "dmu18": {
+      "name": "dmu18",
+      "size": "30x20",
+      "makespan": 5485.0,
+      "bks": 3844.0,
+      "gap_pct": 42.689906347554626,
+      "runtime_ms": 1029.9524949950865
+    },
+    "dmu19": {
+      "name": "dmu19",
+      "size": "30x20",
+      "makespan": 5320.0,
+      "bks": 3764.0,
+      "gap_pct": 41.33900106269925,
+      "runtime_ms": 1064.3996900034836
+    },
+    "dmu20": {
+      "name": "dmu20",
+      "size": "30x20",
+      "makespan": 5011.0,
+      "bks": 3699.0,
+      "gap_pct": 35.46904568802379,
+      "runtime_ms": 1084.620644003735
+    },
+    "dmu21": {
+      "name": "dmu21",
+      "size": "40x15",
+      "makespan": 5987.0,
+      "bks": 4380.0,
+      "gap_pct": 36.68949771689498,
+      "runtime_ms": 1416.6897049872205
+    },
+    "dmu22": {
+      "name": "dmu22",
+      "size": "40x15",
+      "makespan": 6395.0,
+      "bks": 4725.0,
+      "gap_pct": 35.34391534391534,
+      "runtime_ms": 1339.1701789951185
+    },
+    "dmu23": {
+      "name": "dmu23",
+      "size": "40x15",
+      "makespan": 6177.0,
+      "bks": 4668.0,
+      "gap_pct": 32.326478149100254,
+      "runtime_ms": 1415.1993669947842
+    },
+    "dmu24": {
+      "name": "dmu24",
+      "size": "40x15",
+      "makespan": 6040.0,
+      "bks": 4648.0,
+      "gap_pct": 29.948364888123923,
+      "runtime_ms": 1350.2003720059292
+    },
+    "dmu25": {
+      "name": "dmu25",
+      "size": "40x15",
+      "makespan": 5431.0,
+      "bks": 4164.0,
+      "gap_pct": 30.427473583093178,
+      "runtime_ms": 1364.2768319987226
+    },
+    "dmu26": {
+      "name": "dmu26",
+      "size": "40x20",
+      "makespan": 6494.0,
+      "bks": 4647.0,
+      "gap_pct": 39.74607273509791,
+      "runtime_ms": 2555.1398050010903
+    },
+    "dmu27": {
+      "name": "dmu27",
+      "size": "40x20",
+      "makespan": 7034.0,
+      "bks": 4848.0,
+      "gap_pct": 45.09075907590759,
+      "runtime_ms": 2518.9854390046094
+    },
+    "dmu28": {
+      "name": "dmu28",
+      "size": "40x20",
+      "makespan": 6964.0,
+      "bks": 4692.0,
+      "gap_pct": 48.4228473998295,
+      "runtime_ms": 2617.0844840089558
+    },
+    "dmu29": {
+      "name": "dmu29",
+      "size": "40x20",
+      "makespan": 6647.0,
+      "bks": 4691.0,
+      "gap_pct": 41.69686633979961,
+      "runtime_ms": 2631.9829749991186
+    },
+    "dmu30": {
+      "name": "dmu30",
+      "size": "40x20",
+      "makespan": 6599.0,
+      "bks": 4732.0,
+      "gap_pct": 39.45477599323753,
+      "runtime_ms": 2596.662177995313
+    },
+    "dmu31": {
+      "name": "dmu31",
+      "size": "50x15",
+      "makespan": 7856.0,
+      "bks": 5640.0,
+      "gap_pct": 39.290780141843975,
+      "runtime_ms": 2782.6272750098724
+    },
+    "dmu32": {
+      "name": "dmu32",
+      "size": "50x15",
+      "makespan": 7042.0,
+      "bks": 5927.0,
+      "gap_pct": 18.812215285979416,
+      "runtime_ms": 2578.869916993426
+    },
+    "dmu33": {
+      "name": "dmu33",
+      "size": "50x15",
+      "makespan": 6922.0,
+      "bks": 5728.0,
+      "gap_pct": 20.844972067039105,
+      "runtime_ms": 2768.909534002887
+    },
+    "dmu34": {
+      "name": "dmu34",
+      "size": "50x15",
+      "makespan": 7274.0,
+      "bks": 5385.0,
+      "gap_pct": 35.07892293407614,
+      "runtime_ms": 2604.1145530034555
+    },
+    "dmu35": {
+      "name": "dmu35",
+      "size": "50x15",
+      "makespan": 7380.0,
+      "bks": 5635.0,
+      "gap_pct": 30.967169476486244,
+      "runtime_ms": 2583.454403997166
+    },
+    "dmu36": {
+      "name": "dmu36",
+      "size": "50x20",
+      "makespan": 8307.0,
+      "bks": 5621.0,
+      "gap_pct": 47.78509162070806,
+      "runtime_ms": 4880.1064399885945
+    },
+    "dmu37": {
+      "name": "dmu37",
+      "size": "50x20",
+      "makespan": 8110.0,
+      "bks": 5851.0,
+      "gap_pct": 38.608784823107165,
+      "runtime_ms": 4905.310071000713
+    },
+    "dmu38": {
+      "name": "dmu38",
+      "size": "50x20",
+      "makespan": 7897.0,
+      "bks": 5713.0,
+      "gap_pct": 38.22860143532294,
+      "runtime_ms": 4826.788200996816
+    },
+    "dmu39": {
+      "name": "dmu39",
+      "size": "50x20",
+      "makespan": 8074.0,
+      "bks": 5747.0,
+      "gap_pct": 40.490690795197494,
+      "runtime_ms": 4809.559474000707
+    },
+    "dmu40": {
+      "name": "dmu40",
+      "size": "50x20",
+      "makespan": 8182.0,
+      "bks": 5577.0,
+      "gap_pct": 46.7097005558544,
+      "runtime_ms": 4792.23005399399
+    },
+    "dmu41": {
+      "name": "dmu41",
+      "size": "20x15",
+      "makespan": 4157.0,
+      "bks": 3248.0,
+      "gap_pct": 27.986453201970445,
+      "runtime_ms": 187.96611999277957
+    },
+    "dmu42": {
+      "name": "dmu42",
+      "size": "20x15",
+      "makespan": 4539.0,
+      "bks": 3390.0,
+      "gap_pct": 33.89380530973452,
+      "runtime_ms": 191.90501800039783
+    },
+    "dmu43": {
+      "name": "dmu43",
+      "size": "20x15",
+      "makespan": 4962.0,
+      "bks": 3441.0,
+      "gap_pct": 44.20226678291194,
+      "runtime_ms": 186.8270660052076
+    },
+    "dmu44": {
+      "name": "dmu44",
+      "size": "20x15",
+      "makespan": 4730.0,
+      "bks": 3475.0,
+      "gap_pct": 36.115107913669064,
+      "runtime_ms": 187.6541170058772
+    },
+    "dmu45": {
+      "name": "dmu45",
+      "size": "20x15",
+      "makespan": 4457.0,
+      "bks": 3266.0,
+      "gap_pct": 36.46662584200857,
+      "runtime_ms": 188.0169409996597
+    },
+    "dmu46": {
+      "name": "dmu46",
+      "size": "20x20",
+      "makespan": 5707.0,
+      "bks": 4035.0,
+      "gap_pct": 41.43742255266419,
+      "runtime_ms": 348.1113539892249
+    },
+    "dmu47": {
+      "name": "dmu47",
+      "size": "20x20",
+      "makespan": 5484.0,
+      "bks": 3939.0,
+      "gap_pct": 39.22315308453923,
+      "runtime_ms": 329.7532830038108
+    },
+    "dmu48": {
+      "name": "dmu48",
+      "size": "20x20",
+      "makespan": 5141.0,
+      "bks": 3763.0,
+      "gap_pct": 36.61971830985916,
+      "runtime_ms": 352.93950300547294
+    },
+    "dmu49": {
+      "name": "dmu49",
+      "size": "20x20",
+      "makespan": 5024.0,
+      "bks": 3706.0,
+      "gap_pct": 35.56395035078251,
+      "runtime_ms": 327.70424900809303
+    },
+    "dmu50": {
+      "name": "dmu50",
+      "size": "20x20",
+      "makespan": 5428.0,
+      "bks": 3729.0,
+      "gap_pct": 45.56181281844999,
+      "runtime_ms": 341.6195370082278
+    },
+    "dmu51": {
+      "name": "dmu51",
+      "size": "30x15",
+      "makespan": 6181.0,
+      "bks": 4151.0,
+      "gap_pct": 48.90387858347386,
+      "runtime_ms": 611.6756699921098
+    },
+    "dmu52": {
+      "name": "dmu52",
+      "size": "30x15",
+      "makespan": 6692.0,
+      "bks": 4297.0,
+      "gap_pct": 55.736560390970446,
+      "runtime_ms": 631.735471994034
+    },
+    "dmu53": {
+      "name": "dmu53",
+      "size": "30x15",
+      "makespan": 6113.0,
+      "bks": 4378.0,
+      "gap_pct": 39.62996802192782,
+      "runtime_ms": 618.9397980051581
+    },
+    "dmu54": {
+      "name": "dmu54",
+      "size": "30x15",
+      "makespan": 6202.0,
+      "bks": 4360.0,
+      "gap_pct": 42.24770642201835,
+      "runtime_ms": 656.9073270075023
+    },
+    "dmu55": {
+      "name": "dmu55",
+      "size": "30x15",
+      "makespan": 6277.0,
+      "bks": 4258.0,
+      "gap_pct": 47.41662752465947,
+      "runtime_ms": 631.4410399936605
+    },
+    "dmu56": {
+      "name": "dmu56",
+      "size": "30x20",
+      "makespan": 7188.0,
+      "bks": 4934.0,
+      "gap_pct": 45.683015808674504,
+      "runtime_ms": 1112.2589989972766
+    },
+    "dmu57": {
+      "name": "dmu57",
+      "size": "30x20",
+      "makespan": 7265.0,
+      "bks": 4643.0,
+      "gap_pct": 56.47210855050614,
+      "runtime_ms": 1124.5279769937042
+    },
+    "dmu58": {
+      "name": "dmu58",
+      "size": "30x20",
+      "makespan": 7093.0,
+      "bks": 4701.0,
+      "gap_pct": 50.882790895554145,
+      "runtime_ms": 1079.9010990012903
+    },
+    "dmu59": {
+      "name": "dmu59",
+      "size": "30x20",
+      "makespan": 7203.0,
+      "bks": 4607.0,
+      "gap_pct": 56.349034078576075,
+      "runtime_ms": 1085.348676002468
+    },
+    "dmu60": {
+      "name": "dmu60",
+      "size": "30x20",
+      "makespan": 6951.0,
+      "bks": 4721.0,
+      "gap_pct": 47.235755136623595,
+      "runtime_ms": 1082.1402269939426
+    },
+    "dmu61": {
+      "name": "dmu61",
+      "size": "40x15",
+      "makespan": 7728.0,
+      "bks": 5159.0,
+      "gap_pct": 49.796472184531886,
+      "runtime_ms": 1458.67349699256
+    },
+    "dmu62": {
+      "name": "dmu62",
+      "size": "40x15",
+      "makespan": 7776.0,
+      "bks": 5244.0,
+      "gap_pct": 48.2837528604119,
+      "runtime_ms": 1487.333162993309
+    },
+    "dmu63": {
+      "name": "dmu63",
+      "size": "40x15",
+      "makespan": 8185.0,
+      "bks": 5296.0,
+      "gap_pct": 54.550604229607245,
+      "runtime_ms": 1525.8742190053454
+    },
+    "dmu64": {
+      "name": "dmu64",
+      "size": "40x15",
+      "makespan": 8124.0,
+      "bks": 5225.0,
+      "gap_pct": 55.483253588516746,
+      "runtime_ms": 1508.1333050038666
+    },
+    "dmu65": {
+      "name": "dmu65",
+      "size": "40x15",
+      "makespan": 7763.0,
+      "bks": 5158.0,
+      "gap_pct": 50.50407134548275,
+      "runtime_ms": 1459.7220909927273
+    },
+    "dmu66": {
+      "name": "dmu66",
+      "size": "40x20",
+      "makespan": 9057.0,
+      "bks": 5685.0,
+      "gap_pct": 59.31398416886543,
+      "runtime_ms": 2633.4863700030837
+    },
+    "dmu67": {
+      "name": "dmu67",
+      "size": "40x20",
+      "makespan": 9017.0,
+      "bks": 5774.0,
+      "gap_pct": 56.165569795635605,
+      "runtime_ms": 2560.803685002611
+    },
+    "dmu68": {
+      "name": "dmu68",
+      "size": "40x20",
+      "makespan": 8461.0,
+      "bks": 5733.0,
+      "gap_pct": 47.584161869876155,
+      "runtime_ms": 2686.379824997857
+    },
+    "dmu69": {
+      "name": "dmu69",
+      "size": "40x20",
+      "makespan": 9156.0,
+      "bks": 5682.0,
+      "gap_pct": 61.140443505807816,
+      "runtime_ms": 2535.551761990064
+    },
+    "dmu70": {
+      "name": "dmu70",
+      "size": "40x20",
+      "makespan": 8951.0,
+      "bks": 5868.0,
+      "gap_pct": 52.53919563735515,
+      "runtime_ms": 2579.135828986182
+    },
+    "dmu71": {
+      "name": "dmu71",
+      "size": "50x15",
+      "makespan": 9564.0,
+      "bks": 6204.0,
+      "gap_pct": 54.15860735009671,
+      "runtime_ms": 2796.2431859923527
+    },
+    "dmu72": {
+      "name": "dmu72",
+      "size": "50x15",
+      "makespan": 10142.0,
+      "bks": 6448.0,
+      "gap_pct": 57.28908188585608,
+      "runtime_ms": 2819.4751999981236
+    },
+    "dmu73": {
+      "name": "dmu73",
+      "size": "50x15",
+      "makespan": 9393.0,
+      "bks": 6132.0,
+      "gap_pct": 53.18003913894324,
+      "runtime_ms": 2853.8893069926417
+    },
+    "dmu74": {
+      "name": "dmu74",
+      "size": "50x15",
+      "makespan": 9447.0,
+      "bks": 6196.0,
+      "gap_pct": 52.46933505487411,
+      "runtime_ms": 2865.671809995547
+    },
+    "dmu75": {
+      "name": "dmu75",
+      "size": "50x15",
+      "makespan": 9636.0,
+      "bks": 6186.0,
+      "gap_pct": 55.77109602327837,
+      "runtime_ms": 2760.823231001268
+    },
+    "dmu76": {
+      "name": "dmu76",
+      "size": "50x20",
+      "makespan": 10974.0,
+      "bks": 6708.0,
+      "gap_pct": 63.59570661896243,
+      "runtime_ms": 5111.221300001489
+    },
+    "dmu77": {
+      "name": "dmu77",
+      "size": "50x20",
+      "makespan": 10877.0,
+      "bks": 6739.0,
+      "gap_pct": 61.40376910520848,
+      "runtime_ms": 4818.755668995436
+    },
+    "dmu78": {
+      "name": "dmu78",
+      "size": "50x20",
+      "makespan": 10782.0,
+      "bks": 6744.0,
+      "gap_pct": 59.87544483985765,
+      "runtime_ms": 4875.940275989706
+    },
+    "dmu79": {
+      "name": "dmu79",
+      "size": "50x20",
+      "makespan": 11586.0,
+      "bks": 6899.0,
+      "gap_pct": 67.9373822293086,
+      "runtime_ms": 4858.765847995528
+    },
+    "dmu80": {
+      "name": "dmu80",
+      "size": "50x20",
+      "makespan": 10819.0,
+      "bks": 6621.0,
+      "gap_pct": 63.40431958918592,
+      "runtime_ms": 4769.883612010744
+    }
+  }
+}
