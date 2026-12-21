@@ -1,0 +1,275 @@
+{
+  "type": "named_gated_moe",
+  "version": 1,
+  "strategy": "Soft-gated three-expert policy: bottleneck MWKR with a strengthened remaining-work tilt, a downstream next-machine-load tilt, a machine-idle penalty, and a next-operation processing-time penalty; restricted early-high-conflict MOPNR with moderate downstream next-load tilt and a next-operation processing-time penalty; and late balanced dispatching with a strengthened remaining-work tilt, downstream next-load awareness, a job-progress tilt, and a next-operation processing-time penalty, blended by a temperature-scaled softmax over gate scores.",
+  "routing": "soft",
+  "temperature": 0.8,
+  "units": [
+    {
+      "name": "p_u",
+      "kind": "linear",
+      "w": {
+        "p": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "p": 1
+      },
+      "why": "Raw processing-time feature unit."
+    },
+    {
+      "name": "work_u",
+      "kind": "linear",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "Raw remaining-work feature unit."
+    },
+    {
+      "name": "ops_u",
+      "kind": "linear",
+      "w": {
+        "ops_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "ops_left": 1
+      },
+      "why": "Raw remaining-operations feature unit."
+    },
+    {
+      "name": "wait_u",
+      "kind": "linear",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "Raw waiting-time feature unit."
+    },
+    {
+      "name": "idle_u",
+      "kind": "linear",
+      "w": {
+        "idle": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "idle": 1
+      },
+      "why": "Raw machine-idle feature unit."
+    },
+    {
+      "name": "next_pt_u",
+      "kind": "linear",
+      "w": {
+        "next_pt": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_pt": 1
+      },
+      "why": "Raw next-operation processing-time feature unit."
+    },
+    {
+      "name": "next_load_u",
+      "kind": "linear",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "Raw next-machine load feature unit."
+    },
+    {
+      "name": "progress_u",
+      "kind": "linear",
+      "w": {
+        "job_progress": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "job_progress": 1
+      },
+      "why": "Raw job-progress feature unit."
+    }
+  ],
+  "experts": [
+    {
+      "name": "mwkr_bottleneck",
+      "a": {
+        "work_u": 2.2,
+        "ops_u": 1.0,
+        "idle_u": -0.8,
+        "p_u": -0.2,
+        "next_load_u": 1.1,
+        "next_pt_u": -0.3
+      },
+      "signs": {
+        "work_u": 1,
+        "ops_u": 1,
+        "idle_u": -1,
+        "p_u": -1,
+        "next_load_u": 1,
+        "next_pt_u": -1
+      },
+      "why": "On loaded bottlenecks, prioritize jobs with large remaining work/ops, low machine idle, and jobs whose next machine is heavily loaded so they are queued downstream earlier; the remaining-work tilt is strengthened (2.0 -> 2.2) to align the dominant expert with the strongest validated MWKR principle on the large machine-heavy instances where the residual gap is concentrated, and the next-operation processing-time penalty prefers jobs whose following operation is short."
+    },
+    {
+      "name": "mopnr_early",
+      "a": {
+        "ops_u": 1.5,
+        "work_u": 0.6,
+        "idle_u": -0.4,
+        "p_u": -0.3,
+        "next_load_u": 0.4,
+        "next_pt_u": -0.3
+      },
+      "signs": {
+        "ops_u": 1,
+        "work_u": 1,
+        "idle_u": -1,
+        "p_u": -1,
+        "next_load_u": 1,
+        "next_pt_u": -1
+      },
+      "why": "Early high-conflict low-load decisions: prioritize jobs with many remaining operations and substantial remaining work to preserve future scheduling flexibility, while penalizing machine idle and long current processing; also prefer jobs whose next machine is heavily loaded to relieve downstream congestion, and prefer jobs whose following operation is short."
+    },
+    {
+      "name": "balanced_late",
+      "a": {
+        "work_u": 1.5,
+        "p_u": -0.5,
+        "idle_u": -0.4,
+        "next_load_u": 0.8,
+        "progress_u": 0.5,
+        "next_pt_u": -0.3
+      },
+      "signs": {
+        "work_u": 1,
+        "p_u": -1,
+        "idle_u": -1,
+        "next_load_u": 1,
+        "progress_u": 1,
+        "next_pt_u": -1
+      },
+      "why": "Balanced fallback: combine a strengthened remaining-work tilt (aligned with the strongest validated MWKR principle), short current processing, low idle, a downstream next-machine-load tilt, a job-progress tilt for late or less-loaded decisions, and a next-operation processing-time penalty so the fallback also prefers jobs whose following operation is short, reducing downstream congestion."
+    }
+  ],
+  "gate": {
+    "mwkr_bottleneck": {
+      "w": {
+        "load_ratio": 1.5,
+        "mload": 1.0,
+        "progress": 0.2
+      },
+      "b": -1.5,
+      "signs": {
+        "load_ratio": 1,
+        "mload": 1,
+        "progress": 1
+      },
+      "why": "Select MWKR increasingly when the bottleneck machine is heavily loaded in absolute and relative terms."
+    },
+    "mopnr_early": {
+      "w": {
+        "conflict_frac": 0.8,
+        "progress": -1.2,
+        "load_ratio": -1.2
+      },
+      "b": 0.9,
+      "signs": {
+        "conflict_frac": 1,
+        "progress": -1,
+        "load_ratio": -1
+      },
+      "why": "Restrict MOPNR to genuinely early, high-conflict, low-bottleneck-load decisions so the early-phase rule does not dominate loaded-bottleneck decisions."
+    },
+    "balanced_late": {
+      "w": {
+        "progress": 1.0,
+        "load_ratio": -1.0
+      },
+      "b": 0.2,
+      "signs": {
+        "progress": 1,
+        "load_ratio": -1
+      },
+      "why": "Select the balanced expert as scheduling advances and when the bottleneck is not overly loaded."
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "mwkr_bottleneck",
+      "why": "The bottleneck MWKR expert increases with remaining work through work_u with positive coefficient 2.2."
+    },
+    {
+      "id": "C2",
+      "type": "monotone",
+      "feature": "ops_left",
+      "direction": "increasing",
+      "scope": "mopnr_early",
+      "why": "The early MOPNR expert increases with remaining operations through ops_u with positive coefficient 1.5."
+    },
+    {
+      "id": "C3",
+      "type": "monotone",
+      "feature": "idle",
+      "direction": "decreasing",
+      "scope": "balanced_late",
+      "why": "The balanced expert penalizes larger machine idle through idle_u with negative coefficient -0.4."
+    },
+    {
+      "id": "C4",
+      "type": "monotone",
+      "feature": "next_pt",
+      "direction": "decreasing",
+      "scope": "mwkr_bottleneck",
+      "why": "The bottleneck MWKR expert penalizes larger next-operation processing time through next_pt_u with negative coefficient -0.3."
+    },
+    {
+      "id": "C5",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "balanced_late",
+      "why": "The balanced expert prefers larger remaining work through work_u with positive coefficient 1.5."
+    },
+    {
+      "id": "C6",
+      "type": "monotone",
+      "feature": "next_load",
+      "direction": "increasing",
+      "scope": "mwkr_bottleneck",
+      "why": "The bottleneck MWKR expert weights downstream next-machine load positively (1.1), so its score increases with next_load."
+    },
+    {
+      "id": "C7",
+      "type": "monotone",
+      "feature": "next_load",
+      "direction": "increasing",
+      "scope": "mopnr_early",
+      "why": "The early MOPNR expert weights downstream next-machine load positively (0.4), so its score increases with next_load."
+    },
+    {
+      "id": "C8",
+      "type": "monotone",
+      "feature": "next_load",
+      "direction": "increasing",
+      "scope": "balanced_late",
+      "why": "The balanced late expert weights downstream next-machine load positively (0.8), so its score increases with next_load."
+    }
+  ]
+}

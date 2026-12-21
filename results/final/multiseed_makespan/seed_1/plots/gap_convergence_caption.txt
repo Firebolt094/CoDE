@@ -1,0 +1,12 @@
+========================================================================
+PAPER CAPTION (Copy-Paste Ready)
+========================================================================
+Training and validation optimality-gap evolution (left) and mean makespan difference $\overline{C_{\max} - C^*}$ (right) across 60 CEGIS synthesis iterations for seed_1 (final best val gap 10.62\%, 37 parameters). Vertical markers denote stall-gated counterexample summary injections and refreshes.
+
+========================================================================
+EXPERIMENTAL PROTOCOL & IMPLEMENTATION DETAILS (For Paper Text)
+========================================================================
+- Run: `results/final/multiseed_makespan/seed_1` (seed_1), LLM=`deepseek/deepseek-v4.1-flash` (reasoning=medium), feedback_mode=`stall_gated` (hint_stall=3, hint_refresh=2, max_stall=15, summary_max_words=400), verifier=`z3`.
+- Training / Validation: `mixed_train_0` (48 mixed 6x6--15x10 instances) / `mixed_val_0` (60 instances).
+- Synthesis Stats: CE iterations=60, final params=37, CP-SAT extractions=5, summarizer calls=14, best train gap=12.35%, best val gap=10.62%, best held-out Taillard gap=19.37%.
+- Markers: Vertical dashed markers indicate exact CE iterations where stall-gated CP-SAT counterexample summaries were first injected (`CEX Provided`) or refreshed (`CEX Refresh`).
