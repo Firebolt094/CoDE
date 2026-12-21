@@ -1,0 +1,12 @@
+========================================================================
+PAPER CAPTION (Copy-Paste Ready)
+========================================================================
+Zero-shot held-out Taillard (80 instances) optimality gap (\%) and mean makespan difference $\overline{C_{\max} - C^*}$ across accepted incumbent policies during seed_3 synthesis (best zero-shot Taillard gap: 16.72%).
+
+========================================================================
+EXPERIMENTAL PROTOCOL & IMPLEMENTATION DETAILS (For Paper Text)
+========================================================================
+- Run: `results/final/multiseed_makespan/seed_3` (seed_3), LLM=`deepseek/deepseek-v4.1-flash` (reasoning=medium), feedback_mode=`stall_gated` (hint_stall=3, hint_refresh=2, max_stall=15, summary_max_words=400), verifier=`z3`.
+- Training / Validation: `mixed_train_0` (48 mixed 6x6--15x10 instances) / `mixed_val_0` (60 instances).
+- Synthesis Stats: CE iterations=60, final params=46, CP-SAT extractions=4, summarizer calls=12, best train gap=11.14%, best val gap=9.06%, best held-out Taillard gap=16.72%.
+- Markers: Vertical dashed markers indicate exact CE iterations where stall-gated CP-SAT counterexample summaries were first injected (`CEX Provided`) or refreshed (`CEX Refresh`).

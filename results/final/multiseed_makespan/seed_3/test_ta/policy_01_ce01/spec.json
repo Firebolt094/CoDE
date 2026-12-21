@@ -1,0 +1,209 @@
+{
+  "type": "named_gated_moe",
+  "version": 1,
+  "strategy": "Hard-gated mixture of MWKR/critical, SPT, and bottleneck-aware experts, with context routing by progress, conflict fraction, and bottleneck load ratio.",
+  "routing": "hard",
+  "temperature": 1.0,
+  "units": [
+    {
+      "name": "u_work_left",
+      "kind": "linear",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "Remaining work is a core urgency signal."
+    },
+    {
+      "name": "u_ops_left",
+      "kind": "linear",
+      "w": {
+        "ops_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "ops_left": 1
+      },
+      "why": "More remaining operations indicate a longer critical path."
+    },
+    {
+      "name": "u_wait",
+      "kind": "linear",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "Jobs already waiting for the bottleneck should be favored."
+    },
+    {
+      "name": "u_idle_neg",
+      "kind": "linear",
+      "w": {
+        "idle": -1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "idle": -1
+      },
+      "why": "Avoid forcing the bottleneck machine to idle."
+    },
+    {
+      "name": "u_p_neg",
+      "kind": "linear",
+      "w": {
+        "p": -1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "p": -1
+      },
+      "why": "Shorter processing time is preferred by SPT-like behavior."
+    },
+    {
+      "name": "u_next_load",
+      "kind": "linear",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "High downstream load signals a job that may become critical."
+    },
+    {
+      "name": "u_job_progress",
+      "kind": "linear",
+      "w": {
+        "job_progress": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "job_progress": 1
+      },
+      "why": "Job progress helps distinguish early versus late job stages."
+    }
+  ],
+  "experts": [
+    {
+      "name": "critical_mwkr",
+      "a": {
+        "u_work_left": 1.0,
+        "u_ops_left": 0.5,
+        "u_wait": 0.3,
+        "u_idle_neg": 0.4,
+        "u_p_neg": 0.2
+      },
+      "signs": {
+        "u_work_left": 1,
+        "u_ops_left": 1,
+        "u_wait": 1,
+        "u_idle_neg": 1,
+        "u_p_neg": 1
+      },
+      "why": "Prioritize jobs with large remaining work and waiting time while avoiding machine idle."
+    },
+    {
+      "name": "spt",
+      "a": {
+        "u_p_neg": 1.0,
+        "u_idle_neg": 0.3,
+        "u_next_load": 0.2
+      },
+      "signs": {
+        "u_p_neg": 1,
+        "u_idle_neg": 1,
+        "u_next_load": 1
+      },
+      "why": "Late-stage SPT-like rule to clear short operations and reduce queue lengths."
+    },
+    {
+      "name": "bottleneck",
+      "a": {
+        "u_next_load": 1.0,
+        "u_wait": 0.5,
+        "u_work_left": 0.3,
+        "u_idle_neg": 0.5
+      },
+      "signs": {
+        "u_next_load": 1,
+        "u_wait": 1,
+        "u_work_left": 1,
+        "u_idle_neg": 1
+      },
+      "why": "When the bottleneck is heavily loaded, favor jobs that feed downstream load and are already waiting."
+    }
+  ],
+  "gate": {
+    "critical_mwkr": {
+      "w": {
+        "progress": -1.0,
+        "conflict_frac": 0.5
+      },
+      "b": 0.5,
+      "signs": {
+        "progress": -1,
+        "conflict_frac": 1
+      },
+      "why": "Active early and in high-conflict decisions."
+    },
+    "spt": {
+      "w": {
+        "progress": 3.0,
+        "load_ratio": -0.5
+      },
+      "b": -1.5,
+      "signs": {
+        "progress": 1,
+        "load_ratio": -1
+      },
+      "why": "Active late in the schedule, especially when bottleneck load is not extreme."
+    },
+    "bottleneck": {
+      "w": {
+        "load_ratio": 1.0,
+        "conflict_frac": 0.5,
+        "progress": -1.0
+      },
+      "b": -0.5,
+      "signs": {
+        "load_ratio": 1,
+        "conflict_frac": 1,
+        "progress": -1
+      },
+      "why": "Active when the bottleneck machine is heavily loaded and early enough to matter."
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "critical_mwkr",
+      "why": "The critical_mwkr expert should always prefer jobs with more remaining work."
+    },
+    {
+      "id": "C2",
+      "type": "monotone",
+      "feature": "p",
+      "direction": "decreasing",
+      "scope": "spt",
+      "why": "The spt expert should always prefer shorter processing times."
+    },
+    {
+      "id": "C3",
+      "type": "gate_region",
+      "expert": "spt",
+      "when": "progress > 0.8",
+      "mode": "if",
+      "why": "Late in the schedule, the SPT expert should dominate routing."
+    }
+  ]
+}

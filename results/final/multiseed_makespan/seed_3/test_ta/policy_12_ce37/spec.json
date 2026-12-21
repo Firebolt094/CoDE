@@ -1,0 +1,273 @@
+{
+  "type": "named_gated_moe",
+  "version": 1,
+  "strategy": "Hard-gated mixture of a dominant critical MWKR expert (rebalanced toward remaining operations over remaining work, with nonlinear critical-job and critical-wait interactions), a very-late-stage MWKR expert, and a high-bottleneck-load MWKR expert.",
+  "routing": "hard",
+  "temperature": 1.0,
+  "units": [
+    {
+      "name": "u_work_left",
+      "kind": "linear",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "Remaining work is a core urgency signal."
+    },
+    {
+      "name": "u_ops_left",
+      "kind": "linear",
+      "w": {
+        "ops_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "ops_left": 1
+      },
+      "why": "More remaining operations indicate a longer critical path."
+    },
+    {
+      "name": "u_wait",
+      "kind": "linear",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "Jobs already waiting for the bottleneck should be favored."
+    },
+    {
+      "name": "u_idle_neg",
+      "kind": "linear",
+      "w": {
+        "idle": -1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "idle": -1
+      },
+      "why": "Avoid forcing the bottleneck machine to idle."
+    },
+    {
+      "name": "u_p_neg",
+      "kind": "linear",
+      "w": {
+        "p": -1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "p": -1
+      },
+      "why": "Shorter processing time is preferred by SPT-like behavior."
+    },
+    {
+      "name": "u_next_load",
+      "kind": "linear",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "High downstream load signals a job that may become critical."
+    },
+    {
+      "name": "u_job_progress",
+      "kind": "linear",
+      "w": {
+        "job_progress": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "job_progress": 1
+      },
+      "why": "Job progress helps distinguish early versus late job stages."
+    },
+    {
+      "name": "u_work_left_rel",
+      "kind": "linear",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "Conflict-set relative remaining work (>=0), used only through nonlinear interactions."
+    },
+    {
+      "name": "u_next_load_rel",
+      "kind": "linear",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "Conflict-set relative downstream machine load (>=0), used only through the nonlinear interaction."
+    },
+    {
+      "name": "u_wait_rel",
+      "kind": "linear",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "Conflict-set relative waiting time (>=0), used only through the nonlinear interaction."
+    },
+    {
+      "name": "u_crit_rel",
+      "kind": "and",
+      "inputs": [
+        "u_work_left_rel",
+        "u_next_load_rel"
+      ],
+      "why": "min(relative remaining work, relative downstream load): high only for jobs that are BOTH far behind in work AND whose next machine is congested."
+    },
+    {
+      "name": "u_crit_wait",
+      "kind": "and",
+      "inputs": [
+        "u_work_left_rel",
+        "u_wait_rel"
+      ],
+      "why": "min(relative remaining work, relative waiting time): high only for jobs that are BOTH far behind in work AND have been waiting for the bottleneck."
+    }
+  ],
+  "experts": [
+    {
+      "name": "critical_mwkr",
+      "a": {
+        "u_work_left": 0.8,
+        "u_ops_left": 0.75,
+        "u_idle_neg": 0.4,
+        "u_p_neg": 0.2,
+        "u_crit_rel": 0.3,
+        "u_crit_wait": 0.3
+      },
+      "signs": {
+        "u_work_left": 1,
+        "u_ops_left": 1,
+        "u_idle_neg": 1,
+        "u_p_neg": 1,
+        "u_crit_rel": 1,
+        "u_crit_wait": 1
+      },
+      "why": "Prioritize jobs with large remaining operations and work while avoiding machine idle, plus nonlinear interactions favoring jobs high on both remaining work and downstream load, and jobs high on both remaining work and waiting time. Rebalanced toward ops_left to counter the observed bias toward few-long-operation jobs."
+    },
+    {
+      "name": "late_mwkr",
+      "a": {
+        "u_work_left": 1.0,
+        "u_ops_left": 0.8,
+        "u_p_neg": 0.2,
+        "u_wait": 0.2,
+        "u_idle_neg": 0.3,
+        "u_crit_wait": 0.2
+      },
+      "signs": {
+        "u_work_left": 1,
+        "u_ops_left": 1,
+        "u_p_neg": 1,
+        "u_wait": 1,
+        "u_idle_neg": 1,
+        "u_crit_wait": 1
+      },
+      "why": "Late-stage prioritization of jobs with large remaining work and operations, with slight SPT tie-break and idle-avoidance, plus a nonlinear critical-wait interaction."
+    },
+    {
+      "name": "bottleneck",
+      "a": {
+        "u_work_left": 1.0,
+        "u_ops_left": 0.6,
+        "u_crit_wait": 0.2,
+        "u_crit_rel": 0.2,
+        "u_idle_neg": 0.5,
+        "u_p_neg": 0.15
+      },
+      "signs": {
+        "u_work_left": 1,
+        "u_ops_left": 1,
+        "u_crit_wait": 1,
+        "u_crit_rel": 1,
+        "u_idle_neg": 1,
+        "u_p_neg": 1
+      },
+      "why": "High-bottleneck-load MWKR: favor jobs with large remaining work/operations and nonlinear critical-wait and critical-job signals, avoid extra idle, and apply a mild SPT tie-break."
+    }
+  ],
+  "gate": {
+    "critical_mwkr": {
+      "w": {
+        "progress": -1.0,
+        "conflict_frac": 0.5
+      },
+      "b": 0.5,
+      "signs": {
+        "progress": -1,
+        "conflict_frac": 1
+      },
+      "why": "Active early and in high-conflict decisions."
+    },
+    "late_mwkr": {
+      "w": {
+        "progress": 3.0,
+        "load_ratio": -0.5
+      },
+      "b": -2.2,
+      "signs": {
+        "progress": 1,
+        "load_ratio": -1
+      },
+      "why": "Active only for progress > 0.93, especially when bottleneck load is not extreme."
+    },
+    "bottleneck": {
+      "w": {
+        "load_ratio": 2.0,
+        "progress": -1.5
+      },
+      "b": -0.8,
+      "signs": {
+        "load_ratio": 1,
+        "progress": -1
+      },
+      "why": "Activate only when the bottleneck machine is heavily loaded, fading with schedule progress so very-late decisions remain with late_mwkr."
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "critical_mwkr",
+      "why": "The critical_mwkr expert should always prefer jobs with more remaining work; min(work_left_rel, next_load_rel) and min(work_left_rel, wait_rel) are non-decreasing in work_left, and the work_left weight remains positive, so this still holds."
+    },
+    {
+      "id": "C2",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "late_mwkr",
+      "why": "The late_mwkr expert should always prefer jobs with more remaining work; min(work_left_rel, wait_rel) is non-decreasing in work_left, so this still holds."
+    },
+    {
+      "id": "C3",
+      "type": "gate_region",
+      "expert": "late_mwkr",
+      "when": "progress > 0.93",
+      "mode": "if",
+      "why": "Very late in the schedule, the late_mwkr expert should dominate routing."
+    }
+  ]
+}
