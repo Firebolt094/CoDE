@@ -1,0 +1,295 @@
+{
+  "type": "named_gated_moe",
+  "version": 1,
+  "strategy": "Soft-routed four-expert MoE: BottleneckWait for high machine load with downstream-load awareness (ceding high-conflict decisions to MWKR), SPT for early high-conflict queue clearing, EarlyCR for early high-conflict critical-ratio-like decisions with downstream-load awareness, and MWKR for later/less-conflicted phases and high-conflict decisions, with downstream-load and idle-avoidance awareness.",
+  "routing": "soft",
+  "temperature": 1.0,
+  "units": [
+    {
+      "name": "u_p",
+      "kind": "linear",
+      "w": {
+        "p": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "p": 1
+      },
+      "why": "Raw processing-time feature, weighted negatively by SPT and mildly negatively by MWKR."
+    },
+    {
+      "name": "u_work",
+      "kind": "linear",
+      "w": {
+        "work_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "work_left": 1
+      },
+      "why": "Remaining work of the candidate job."
+    },
+    {
+      "name": "u_ops",
+      "kind": "linear",
+      "w": {
+        "ops_left": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "ops_left": 1
+      },
+      "why": "Remaining operation count of the candidate job."
+    },
+    {
+      "name": "u_wait",
+      "kind": "linear",
+      "w": {
+        "wait": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "wait": 1
+      },
+      "why": "How long the job has waited for the bottleneck machine."
+    },
+    {
+      "name": "u_low_idle",
+      "kind": "linear",
+      "w": {
+        "idle": -1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "idle": -1
+      },
+      "why": "Negative idle time: high score means dispatching this job causes little machine idle."
+    },
+    {
+      "name": "u_next_pt",
+      "kind": "linear",
+      "w": {
+        "next_pt": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_pt": 1
+      },
+      "why": "Following operation processing time."
+    },
+    {
+      "name": "u_next_load",
+      "kind": "linear",
+      "w": {
+        "next_load": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "next_load": 1
+      },
+      "why": "Remaining load on the job's next machine."
+    },
+    {
+      "name": "u_progress",
+      "kind": "linear",
+      "w": {
+        "job_progress": 1.0
+      },
+      "b": 0.0,
+      "signs": {
+        "job_progress": 1
+      },
+      "why": "Fraction of the job already completed."
+    }
+  ],
+  "experts": [
+    {
+      "name": "BottleneckWait",
+      "a": {
+        "u_wait": 1.2,
+        "u_work": 0.8,
+        "u_ops": 0.3,
+        "u_low_idle": 0.6,
+        "u_next_load": 0.6
+      },
+      "signs": {
+        "u_wait": 1,
+        "u_work": 1,
+        "u_ops": 1,
+        "u_low_idle": 1,
+        "u_next_load": 1
+      },
+      "why": "On a heavily loaded bottleneck machine, dispatch jobs that have waited, retain much work, do not force extra idling, and avoid immediately congesting their downstream machine."
+    },
+    {
+      "name": "SPT",
+      "a": {
+        "u_p": -1.0,
+        "u_next_pt": -0.4,
+        "u_ops": 0.2,
+        "u_work": 0.5
+      },
+      "signs": {
+        "u_p": -1,
+        "u_next_pt": -1,
+        "u_ops": 1,
+        "u_work": 1
+      },
+      "why": "Under high conflict, clear short operations first while also favoring jobs with more remaining work (critical-ratio-like) to avoid starving long jobs."
+    },
+    {
+      "name": "MWKR",
+      "a": {
+        "u_work": 1.2,
+        "u_ops": 0.6,
+        "u_next_load": 1.2,
+        "u_low_idle": 0.8,
+        "u_p": -0.2
+      },
+      "signs": {
+        "u_work": 1,
+        "u_ops": 1,
+        "u_next_load": 1,
+        "u_low_idle": 1,
+        "u_p": -1
+      },
+      "why": "Prioritize jobs with the largest remaining work and downstream load; avoid forcing machine idle; and use a small negative current-processing-time term to prefer shorter operations when work/load signals are close."
+    },
+    {
+      "name": "EarlyCR",
+      "a": {
+        "u_work": 1.0,
+        "u_ops": 0.5,
+        "u_p": -0.5,
+        "u_low_idle": 0.6,
+        "u_next_load": 0.8
+      },
+      "signs": {
+        "u_work": 1,
+        "u_ops": 1,
+        "u_p": -1,
+        "u_low_idle": 1,
+        "u_next_load": 1
+      },
+      "why": "Early-phase critical-ratio-like rule: prioritize jobs with substantial remaining work and short current operations while avoiding forcing machine idle and avoiding immediate downstream congestion, giving a stronger rule than SPT at early high-conflict decisions."
+    }
+  ],
+  "gate": {
+    "BottleneckWait": {
+      "w": {
+        "load_ratio": 4.0,
+        "conflict_frac": -1.0
+      },
+      "b": -2.0,
+      "signs": {
+        "load_ratio": 1,
+        "conflict_frac": -1
+      },
+      "why": "Select BottleneckWait when the conflict machine is close to the maximum remaining machine load, but cede high-conflict decisions to the stronger MWKR expert."
+    },
+    "SPT": {
+      "w": {
+        "conflict_frac": 3.0,
+        "progress": -0.5
+      },
+      "b": 0.6,
+      "signs": {
+        "conflict_frac": 1,
+        "progress": -1
+      },
+      "why": "Select SPT when the conflict set is large and the schedule is still relatively early, but with a higher bias to reduce reliance on this weak expert."
+    },
+    "MWKR": {
+      "w": {
+        "progress": 1.5,
+        "conflict_frac": 1.0,
+        "load_ratio": 1.5
+      },
+      "b": 0.2,
+      "signs": {
+        "progress": 1,
+        "conflict_frac": 1,
+        "load_ratio": 1
+      },
+      "why": "Select MWKR as progress advances, conflict pressure rises, or the conflict machine is heavily loaded."
+    },
+    "EarlyCR": {
+      "w": {
+        "progress": -2.0,
+        "conflict_frac": 7.0
+      },
+      "b": -0.5,
+      "signs": {
+        "progress": -1,
+        "conflict_frac": 1
+      },
+      "why": "Select EarlyCR specifically in early high-conflict decisions, where the weak SPT expert is over-represented and EarlyCR's critical-ratio-like rule is much stronger. Increased conflict_frac weight expands its coverage of high-conflict early decisions."
+    }
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "type": "monotone",
+      "feature": "wait",
+      "direction": "increasing",
+      "scope": "BottleneckWait",
+      "why": "Within BottleneckWait, larger waiting time strictly increases the expert score."
+    },
+    {
+      "id": "C2",
+      "type": "monotone",
+      "feature": "idle",
+      "direction": "decreasing",
+      "scope": "BottleneckWait",
+      "why": "Within BottleneckWait, larger idle time decreases the expert score via u_low_idle."
+    },
+    {
+      "id": "C3",
+      "type": "monotone",
+      "feature": "p",
+      "direction": "decreasing",
+      "scope": "SPT",
+      "why": "Within SPT, larger processing time strictly decreases the expert score."
+    },
+    {
+      "id": "C4",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "MWKR",
+      "why": "Within MWKR, larger remaining work strictly increases the expert score."
+    },
+    {
+      "id": "C5",
+      "type": "monotone",
+      "feature": "work_left",
+      "direction": "increasing",
+      "scope": "SPT",
+      "why": "Within SPT, larger remaining work increases the expert score via the added u_work term."
+    },
+    {
+      "id": "C6",
+      "type": "monotone",
+      "feature": "idle",
+      "direction": "decreasing",
+      "scope": "MWKR",
+      "why": "Within MWKR, larger idle time decreases the expert score via the added u_low_idle term."
+    },
+    {
+      "id": "C7",
+      "type": "monotone",
+      "feature": "p",
+      "direction": "decreasing",
+      "scope": "MWKR",
+      "why": "Within MWKR, larger current processing time decreases the score via the small negative u_p term."
+    },
+    {
+      "id": "C8",
+      "type": "monotone",
+      "feature": "next_load",
+      "direction": "increasing",
+      "scope": "BottleneckWait",
+      "why": "Within BottleneckWait, larger downstream load on the job's next machine increases the expert score via the added u_next_load term."
+    }
+  ]
+}
